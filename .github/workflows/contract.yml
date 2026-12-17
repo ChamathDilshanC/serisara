@@ -89,8 +89,6 @@ jobs:
         with:
           node-version: 24
       - name: Compare the mobile client's types with the contract
-        # The typed client is added with the second mobile phase.
-        if: hashFiles('apps/mobile/src/lib/api/schema.d.ts') != ''
         working-directory: apps/mobile
         run: |
           npx --yes openapi-typescript@7.13.0 "$RUNNER_TEMP/openapi.json" -o src/lib/api/schema.d.ts
