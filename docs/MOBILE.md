@@ -21,10 +21,10 @@ src/theme/            Tokens and dark mode
 
 | State | Home |
 | --- | --- |
-| Server data | TanStack Query, persisted to MMKV |
+| Server data | TanStack Query, in memory only for Google content |
 | Trip being edited, map UI | Zustand |
 | Session | Supabase client with SecureStore |
-| Offline trips, guides, routes | SQLite |
+| Offline guides and stops of saved trips | SQLite |
 
 ## Main libraries
 
@@ -45,11 +45,13 @@ src/theme/            Tokens and dark mode
 - Draw traffic segments from index ranges on the decoded route line.
 - Respect `Retry-After`, and log `X-Request-ID` with every error.
 - Send an `Idempotency-Key` when creating trips, so the offline outbox can retry safely.
-- Show Google route and place data only on a Google map, with the required attribution.
+- Never write Google routes, names, addresses or suggestions to the device. Only place IDs may be kept.
+- Never prefill the label of a stop with a name from Google.
+- Show Google data on a Google map, or with the text "Google Maps" next to it where there is no map.
 
 ## Offline behaviour
 
-Offline means trips, last routes and guides, not map tiles. Edits go to an outbox table and sync on reconnect. The last write wins per trip by `updated_at`, with a warning if the server copy was newer. How long Google-derived route data may be kept on the device is open: see [OQ-003](PRD.md#open-questions).
+Offline means our own places, guides and photos, and the stops of saved trips. It does not mean map tiles or routes: Google's terms forbid storing routes, so they need a connection ([ADR 0006](ADR/0006-no-stored-google-content.md)). Edits go to an outbox table and sync on reconnect. The last write wins per trip by `updated_at`, with a warning if the server copy was newer.
 
 ## Keys in the app
 

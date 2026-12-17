@@ -1,6 +1,6 @@
 # 0005: Upstash Redis for rate limiting and cache
 
-**Status:** Accepted.
+**Status:** Accepted. Caching paid calls, one of its reasons, was given up in [ADR 0006](0006-no-stored-google-content.md). Redis now holds rate limits, idempotency records and nearby curated places.
 
 ## Context
 

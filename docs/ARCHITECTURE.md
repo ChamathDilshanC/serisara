@@ -22,7 +22,7 @@ flowchart LR
   end
 
   subgraph vercel["Vercel, sin1"]
-    api["FastAPI backend<br/>JWT check, limits, cache, ranking"]
+    api["FastAPI backend<br/>JWT check, limits, ranking"]
   end
 
   subgraph supabase["Supabase, Singapore"]
@@ -50,7 +50,7 @@ flowchart LR
   api -- "public keys" --> auth
   api -- "transaction pooler" --> db
   api -- "signed URLs" --> storage
-  api -- "limits and cache, HTTPS" --> redis
+  api -- "limits, nearby places, HTTPS" --> redis
   api --> routes
   api --> places
   api -. "errors" .-> sentry
@@ -93,7 +93,7 @@ Routers depend on services, services on the database layer and on provider inter
 
 ## Route computation
 
-**Implemented.** One call returns up to three ranked routes. A repeat within the cache lifetime costs no provider call. ETAs and labels are calculated after the cache, so a cached route still gets correct arrival times.
+**Implemented.** One call returns up to three ranked routes. Every call reaches Google and nothing from its answer is stored ([ADR 0006](ADR/0006-no-stored-google-content.md)).
 
 ```mermaid
 sequenceDiagram
@@ -110,17 +110,11 @@ sequenceDiagram
   alt Limit reached
     API-->>App: 429 with Retry-After
   else Allowed
-    API->>Redis: Look up route key
-    alt Cached
-      Redis-->>API: Stored routes
-    else Not cached
-      API->>Google: computeRoutes with strict field mask
-      Google-->>API: Routes, legs, traffic intervals
-      API->>Redis: Store with a lifetime
-    end
+    API->>Google: computeRoutes with strict field mask
+    Google-->>API: Routes, legs, traffic intervals
     API->>API: Rank, label, add delays and ETAs
-    API-->>App: Routes and cached flag
-    API->>DB: Record billable usage, if Google was called
+    API-->>App: Routes, marked no-store
+    API->>DB: Record billable usage (counts only)
   end
 ```
 
@@ -130,9 +124,9 @@ sequenceDiagram
 
 ## Other data flows (Implemented)
 
-- **Saved trip:** the API checks ownership, then writes a trip and its stops in one transaction. Computing a trip's route also stores it for offline use.
+- **Saved trip:** the API checks ownership, then writes a trip and its stops in one transaction. A trip has no stored route. Positions that came from Google are marked, cleared by a daily database job after 29 days, and looked up again by place ID when the trip is routed.
 - **Discover:** PostGIS functions answer "near a point" and "along a line" from our own published places. No provider cost.
-- **Offline bundle:** one response with a region's places, tips and signed photo URLs, with an ETag based on the region version.
+- **Offline bundle:** one response with a region's own places, tips and signed photo URLs, with an ETag based on the region version. It holds no Google content. Routes need a connection.
 - **Sign-up:** a database trigger creates the profile row.
 
 ## Data model
@@ -151,7 +145,6 @@ erDiagram
   places ||--o{ reviews : receives
   places ||--o{ favorites : "saved in"
   trips ||--o{ trip_stops : contains
-  trips ||--o| trip_routes : "last route"
   places |o--o{ trip_stops : "may link to"
   offline_regions
 ```
@@ -163,7 +156,7 @@ erDiagram
 | App to API | Supabase JWT checked against public keys (signature, expiry, audience, issuer); input validation; 100 KB body limit; rate limits |
 | App to Supabase | Publishable key plus row level security |
 | API to Postgres | Pooler role that bypasses row level security, so the API enforces ownership in code |
-| API to Google | Server key restricted to the Routes and Places APIs; never sent to a client |
+| API to Google | Server key restricted to the Routes and Places APIs; never sent to a client. Answers are passed on and not stored |
 | API to Redis | REST token; entries hold no identity beyond a user ID in limiter keys |
 
 Secrets exist only in the host's environment variables. The app contains only publishable values.
@@ -174,7 +167,7 @@ Secrets exist only in the host's environment variables. The app contains only pu
 | --- | --- |
 | Google timeout or 5xx | One retry inside a total time budget, then 502 |
 | Google quota exhausted | 503 |
-| Redis down | Reads continue without limits or cache; paid routing endpoints refuse with 503 |
+| Redis down | Reads continue without limits; paid routing endpoints refuse with 503 |
 | Database down | Readiness check fails; data endpoints return an error |
 
 ## Deployment topology (Proposed)
@@ -200,4 +193,4 @@ Everything hosted runs in Singapore to keep the hops between API, database and R
 
 - HTTP-based Redis adds latency per request, in exchange for correct limits across instances.
 - One routing vendor couples us to its price and terms. The provider interface limits the code impact, not the product impact.
-- Google caching terms are an **Open Question** ([OQ-003](PRD.md#open-questions)).
+- Without a route cache, Google cost follows usage directly, and limits are the main control ([ADR 0006](ADR/0006-no-stored-google-content.md)).

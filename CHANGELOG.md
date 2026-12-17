@@ -4,6 +4,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Not
 
 ## [Unreleased]
 
+### Changed
+
+- Offline means our own places, guides and photos, and the stops of saved trips. Routes need a connection.
+
+### Fixed
+
+- The pinned backend no longer stores Google Maps content, which Google's terms forbid. See [ADR 0006](docs/ADR/0006-no-stored-google-content.md).
+
 ### Added
 
 - Repository created with one bootstrap commit made directly on `main` (`chore: initialize repository`), because an empty repository has no branch to open a pull request against. Every later change goes through a task branch and pull request.
