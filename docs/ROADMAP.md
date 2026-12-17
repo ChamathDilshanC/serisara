@@ -9,7 +9,7 @@ Four product phases, each ending with something testers can use. No dates are se
 | 3. Discover and offline | Nearby, along-route, trips API, guide bundles | Discover feed, saved trips, offline packs, outbox sync |
 | 4. Launch polish | Reviews, load test, observability | Sinhala and Tamil, analytics, store listings |
 
-**Current work: backend and database for all four phases.** The mobile column is **Proposed, not started**.
+The **Backend and database** column is **Implemented** and tested locally; nothing is deployed. The mobile column is **Proposed, not started**.
 
 ## Before launch
 
@@ -17,6 +17,9 @@ Four product phases, each ending with something testers can use. No dates are se
 - Create hosted Supabase, Upstash and Vercel projects per environment, in Singapore.
 - Set Google Cloud quotas and budget alerts at 50, 80 and 100 percent.
 - Move from Vercel Hobby to Pro.
+- Run the backend's manual smoke test once against the real Google APIs.
+- Have native speakers review the Sinhala and Tamil category names.
+- Check how long Vercel keeps request logs, because some query strings contain coordinates.
 - Curate and publish real places. Seed data is sample data in draft.
 
 ## Later (Proposed)

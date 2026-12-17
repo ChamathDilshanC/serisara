@@ -6,8 +6,8 @@ This is the main repository. It pins a tested commit of each service as a Git su
 
 | Repository | Path | What it is | Status |
 | --- | --- | --- | --- |
-| `serisara` | `.` | System docs, decisions, shared scripts | Implemented |
-| [`serisara-backend`](https://github.com/ChamathDilshanC/serisara-backend) | `apps/backend` | FastAPI service, Supabase database | In progress |
+| `serisara` | `.` | System docs, decisions, shared scripts | Active |
+| [`serisara-backend`](https://github.com/ChamathDilshanC/serisara-backend) | `apps/backend` | FastAPI service, Supabase database | Version 1 API implemented, not deployed |
 | `serisara-mobile` | `apps/mobile` | Expo (React Native) app | Planned, not started |
 
 ## What it does

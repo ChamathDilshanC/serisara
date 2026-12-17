@@ -5,7 +5,7 @@ How the parts of Serisara fit together. Service internals are documented in `ser
 | Part | State |
 | --- | --- |
 | Main repository, governance, documentation | Implemented |
-| Backend service and database schema | Proposed, being built in this phase |
+| Backend service and database schema | Implemented, tested locally |
 | Hosted environments (Vercel, Supabase, Upstash, Google) | Proposed, nothing is deployed |
 | Mobile app | Proposed, not started |
 
@@ -89,11 +89,11 @@ The reasons are in [ADR 0001](ADR/0001-multi-repo-with-submodules.md).
 | `app/core` | Configuration, security, rate limits, cache, errors, logging |
 | `app/schemas` | Request and response models |
 
-Routers depend on services, services on the database layer and on provider interfaces. Nothing depends on a router. Routing goes through a `RoutingProvider` protocol, so Google can be replaced by configuration.
+Routers depend on services, services on the database layer and on provider interfaces. Nothing depends on a router. Routing goes through a `RoutingProvider` protocol, so another provider needs one new adapter. Only the Google adapter exists.
 
 ## Route computation
 
-One call returns up to three ranked routes. A repeat within the cache lifetime costs no provider call. ETAs and labels are calculated after the cache, so a cached route still gets correct arrival times.
+**Implemented.** One call returns up to three ranked routes. A repeat within the cache lifetime costs no provider call. ETAs and labels are calculated after the cache, so a cached route still gets correct arrival times.
 
 ```mermaid
 sequenceDiagram
@@ -128,7 +128,7 @@ sequenceDiagram
 
 **ETA of a stop** is the departure time plus the durations of all legs so far plus the dwell time at each earlier stop.
 
-## Other data flows
+## Other data flows (Implemented)
 
 - **Saved trip:** the API checks ownership, then writes a trip and its stops in one transaction. Computing a trip's route also stores it for offline use.
 - **Discover:** PostGIS functions answer "near a point" and "along a line" from our own published places. No provider cost.
@@ -190,9 +190,10 @@ Everything hosted runs in Singapore to keep the hops between API, database and R
 
 ## Quality attributes
 
-- **Scalability:** stateless instances, a small connection pool each, and shared state in Redis and Postgres.
-- **Observability:** JSON logs with a request ID shared with Sentry; liveness and readiness endpoints.
+- **Scalability:** stateless instances (not yet run on Vercel), a small connection pool each, and shared state in Redis and Postgres.
+- **Observability:** JSON logs with a request ID shared with Sentry, counters for cache, provider and limits per request; liveness and readiness endpoints.
 - **Cost:** see the risks in the [PRD](PRD.md#risks).
+- **Performance:** first local measurements are in the backend's performance document.
 - **Testing:** providers are mocked; database rules are tested against a real local Postgres.
 
 ## Trade-offs and open points
