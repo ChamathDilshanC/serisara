@@ -1,0 +1,45 @@
+# Contributing to Serisara
+
+ChamathDilshanC is the sole listed maintainer. The full policy is in [AGENTS.md](AGENTS.md); Claude Code users also load [CLAUDE.md](CLAUDE.md). This page is the short working guide.
+
+## Prerequisites and setup
+
+Git, Python 3.12 (or uv, which installs it), [uv](https://docs.astral.sh/uv/), Node.js with `npx`, and Docker. Clone with `--recurse-submodules` as shown in the [README](README.md), then follow the backend README in `apps/backend`.
+
+Set your identity per repository, never globally for this project:
+
+```bash
+git config --local user.name "<your GitHub username>"
+git config --local user.email "<an email linked to your GitHub account>"
+```
+
+## Where a change belongs
+
+| Change | Repository |
+| --- | --- |
+| API, database, backend docs | `serisara-backend`, then a pointer bump here |
+| Product, system architecture, ADRs, shared scripts | `serisara` |
+| Mobile app | Not started |
+
+## Workflow
+
+1. Classify the task: `feat`, `fix`, `docs`, `refactor`, `perf`, `test`, `chore`, `security`, `ci`, `build` or `hotfix`.
+2. Update `main` with `git pull --ff-only`, then create `<type>/<kebab-case-name>`.
+3. Make the change with tests, file headers and docstrings.
+4. Update the affected docs in the same branch.
+5. Run the checks: `python scripts/check_docs.py` here, and the commands in the backend's quality gates document there.
+6. Stage explicit paths and commit, for example `docs(architecture): describe route caching`.
+7. Push and open a pull request with every section listed in [AGENTS.md, section 15](AGENTS.md#15-pull-requests-and-merging).
+8. Merge with a merge commit once CI and required reviews pass: `gh pr merge <n> --merge --delete-branch=false`.
+
+Never push to `main`, force-push, rewrite history, or delete a task branch, locally or on GitHub.
+
+## Standards
+
+- Code style, error handling and testing rules: [AGENTS.md](AGENTS.md#7-implementation-standards) and the backend's coding standards.
+- Docs use the evidence labels Implemented, Verified, Proposed, Assumption and Open Question.
+- Add user-visible or operational changes to [CHANGELOG.md](CHANGELOG.md) under Unreleased. Do not invent versions or dates.
+
+## Issues and sensitive data
+
+Open a GitHub issue with the steps, expected result and actual result. Never put keys, tokens, personal data or exact user locations in issues, commits or logs. No private vulnerability channel has been set up yet, so contact the maintainer directly through GitHub and leave exploit details out of public issues.

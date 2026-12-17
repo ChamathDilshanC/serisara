@@ -1,3 +1,49 @@
 # Serisara
 
 Sri Lankan travel guide and multi-stop route planner with live traffic, hidden places and offline guides.
+
+This is the main repository. It pins a tested commit of each service as a Git submodule and holds the system-level documentation.
+
+| Repository | Path | What it is | Status |
+| --- | --- | --- | --- |
+| `serisara` | `.` | System docs, decisions, shared scripts | Implemented |
+| [`serisara-backend`](https://github.com/ChamathDilshanC/serisara-backend) | `apps/backend` | FastAPI service, Supabase database | In progress |
+| `serisara-mobile` | `apps/mobile` | Expo (React Native) app | Planned, not started |
+
+## What it does
+
+Serisara plans trips of 2 to 10 stops across Sri Lanka, shows the fastest route in current traffic with alternatives and an ETA for each stop, and suggests hidden places near you or along the way. The backend makes every call to paid map APIs, so keys, rate limits and cost stay under server control. See [the PRD](docs/PRD.md) for scope and the status of each requirement.
+
+**Stack:** FastAPI on Python 3.12, Supabase Postgres with PostGIS, Upstash Redis, Google Maps Platform, Vercel. The planned app uses Expo and NativeWind.
+
+## Get the code
+
+```bash
+git clone --recurse-submodules https://github.com/ChamathDilshanC/serisara.git
+cd serisara
+git config submodule.recurse true
+git config push.recurseSubmodules check
+```
+
+If you already cloned without submodules, run `git submodule update --init --recursive`.
+
+You need Git, [uv](https://docs.astral.sh/uv/), Node.js and Docker. Setup, run, test and deploy instructions for the service are in the [backend README](https://github.com/ChamathDilshanC/serisara-backend#readme).
+
+## Documentation
+
+Start with the [documentation index](docs/README.md).
+
+- [Product requirements](docs/PRD.md)
+- [Architecture](docs/ARCHITECTURE.md)
+- [Design system](docs/DESIGN_SYSTEM.md)
+- [Roadmap](docs/ROADMAP.md)
+- [Planned mobile app](docs/MOBILE.md)
+- [Changelog](CHANGELOG.md)
+
+## Contributing
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md) and [AGENTS.md](AGENTS.md). Each task uses its own branch and pull request, and branches are kept after merging.
+
+## License
+
+No license has been chosen. All rights are reserved until one is added.
