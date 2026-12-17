@@ -1,6 +1,6 @@
 # 0004: Google Maps Platform for v1
 
-**Status:** Accepted. The caching question below is open.
+**Status:** Accepted. The caching question below was answered by [ADR 0006](0006-no-stored-google-content.md).
 
 ## Context
 
@@ -21,6 +21,6 @@ Use the Google Routes API, Places API (New) and Google map tiles for v1. Only th
 - Google returns no alternatives when a route has intermediate stops.
 - Stop-order optimisation cannot be combined with `TRAFFIC_AWARE_OPTIMAL`.
 - No map tiles offline.
-- **Open Question ([OQ-003](../PRD.md#open-questions)):** the published terms, checked on 2026-12-17, expressly permit caching place IDs indefinitely and coordinates for 30 days. They do not expressly permit caching route lines, durations or place names. Cache lifetimes are therefore configurable down to zero, and this must be settled before launch.
+- Whether route lines, durations and place names may be cached was open when this was decided. They may not: see [ADR 0006](0006-no-stored-google-content.md).
 
 Sources: [Maps Service Specific Terms](https://cloud.google.com/maps-platform/terms/maps-service-terms), [Routes API policies](https://developers.google.com/maps/documentation/routes/policies), [Routes API billing](https://developers.google.com/maps/documentation/routes/usage-and-billing).

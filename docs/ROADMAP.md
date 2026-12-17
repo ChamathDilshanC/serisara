@@ -5,7 +5,7 @@ Four product phases, each ending with something testers can use. No dates are se
 | Phase | Backend and database | Mobile app |
 | --- | --- | --- |
 | 1. Foundation | Service skeleton, health checks, schema, auth, CI | App shell with tabs and NativeWind |
-| 2. Routing core | Autocomplete, routes with traffic and alternatives, rate limits, caching | Trip planner, coloured route line |
+| 2. Routing core | Autocomplete, routes with traffic and alternatives, rate limits | Trip planner, coloured route line |
 | 3. Discover and offline | Nearby, along-route, trips API, guide bundles | Discover feed, saved trips, offline packs, outbox sync |
 | 4. Launch polish | Reviews, load test, observability | Sinhala and Tamil, analytics, store listings |
 
@@ -13,7 +13,7 @@ The **Backend and database** column is **Implemented** and tested locally; nothi
 
 ## Before launch
 
-- Resolve the Google caching question ([OQ-003](PRD.md#open-questions)).
+- Publish terms of use and a privacy policy that meet Google's requirements ([OQ-005](PRD.md#open-questions)).
 - Create hosted Supabase, Upstash and Vercel projects per environment, in Singapore.
 - Set Google Cloud quotas and budget alerts at 50, 80 and 100 percent.
 - Move from Vercel Hobby to Pro.
