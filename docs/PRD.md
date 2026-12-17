@@ -35,7 +35,7 @@ All personas are **Assumptions**.
 
 ## Functional requirements
 
-"Backend" is the state of the API and database. Implemented means: in the repository and tested locally, with Google replaced by a mock. No hosted environment and no real Google call has been tested yet. The mobile part of every requirement is **Proposed**.
+"Backend" is the state of the API and database. Implemented means: in the repository and tested locally, with Google replaced by a mock. No hosted environment and no real Google call has been tested yet. The status of the app is in the [mobile README](https://github.com/ChamathDilshanC/serisara-mobile#status).
 
 | ID | Requirement | Priority | Backend | Acceptance criteria |
 | --- | --- | --- | --- | --- |

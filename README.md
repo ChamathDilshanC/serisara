@@ -8,13 +8,13 @@ This is the main repository. It pins a tested commit of each service as a Git su
 | --- | --- | --- | --- |
 | `serisara` | `.` | System docs, decisions, shared scripts | Active |
 | [`serisara-backend`](https://github.com/ChamathDilshanC/serisara-backend) | `apps/backend` | FastAPI service, Supabase database | Version 1 API implemented, not deployed |
-| `serisara-mobile` | `apps/mobile` | Expo (React Native) app | Planned, not started |
+| [`serisara-mobile`](https://github.com/ChamathDilshanC/serisara-mobile) | `apps/mobile` | Expo (React Native) app | In progress, no store build |
 
 ## What it does
 
 Serisara plans trips of 2 to 10 stops across Sri Lanka, shows the fastest route in current traffic with alternatives and an ETA for each stop, and suggests hidden places near you or along the way. The backend makes every call to paid map APIs, so keys, rate limits and cost stay under server control. See [the PRD](docs/PRD.md) for scope and the status of each requirement.
 
-**Stack:** FastAPI on Python 3.12, Supabase Postgres with PostGIS, Upstash Redis, Google Maps Platform, Vercel. The planned app uses Expo and NativeWind.
+**Stack:** FastAPI on Python 3.12, Supabase Postgres with PostGIS, Upstash Redis, Google Maps Platform, Vercel. The app uses Expo and NativeWind.
 
 ## Get the code
 
@@ -31,9 +31,9 @@ You need Git, [uv](https://docs.astral.sh/uv/), Node.js and a running Docker. Th
 bash scripts/bootstrap.sh
 ```
 
-The script fetches missing submodules, installs the Python packages, creates `.env` from the example, and starts Supabase and Redis in Docker. You can run it again at any time; it keeps your `.env` and your checked-out branches. On Windows, run it in Git Bash.
+The script fetches missing submodules, installs the Python and Node packages, creates each `.env` from its example, and starts Supabase and Redis in Docker. You can run it again at any time; it keeps your `.env` and your checked-out branches. On Windows, run it in Git Bash.
 
-Run, test and deploy instructions for the service are in the [backend README](https://github.com/ChamathDilshanC/serisara-backend#readme).
+Run, test and deploy instructions are in the [backend README](https://github.com/ChamathDilshanC/serisara-backend#readme) and the [mobile README](https://github.com/ChamathDilshanC/serisara-mobile#readme).
 
 ## Documentation
 
@@ -43,7 +43,7 @@ Start with the [documentation index](docs/README.md).
 - [Architecture](docs/ARCHITECTURE.md)
 - [Design system](docs/DESIGN_SYSTEM.md)
 - [Roadmap](docs/ROADMAP.md)
-- [Planned mobile app](docs/MOBILE.md)
+- [Mobile app](docs/MOBILE.md)
 - [Changelog](CHANGELOG.md)
 
 ## Contributing

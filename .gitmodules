@@ -1,3 +1,6 @@
 [submodule "apps/backend"]
 	path = apps/backend
 	url = https://github.com/ChamathDilshanC/serisara-backend.git
+[submodule "apps/mobile"]
+	path = apps/mobile
+	url = https://github.com/ChamathDilshanC/serisara-mobile.git

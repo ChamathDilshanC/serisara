@@ -1,4 +1,5 @@
-# Checks that the pinned backend commit is merged, builds, and publishes a valid API contract.
+# Checks that the pinned commits are merged, that the backend publishes a valid API contract,
+# and that the mobile app's generated types match it.
 name: Contract
 
 on:
@@ -38,10 +39,10 @@ jobs:
           docker run --rm -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:v8.30.1
           git /repo --redact --no-banner
 
-  # The backend is private, and the token of this repository cannot read it. Without the
+  # The submodules are private, and the token of this repository cannot read them. Without the
   # secret, the contract job is skipped with a warning, so that it never looks like a pass.
   access:
-    name: Check backend access
+    name: Check submodule access
     runs-on: ubuntu-24.04
     timeout-minutes: 2
     outputs:
@@ -59,7 +60,7 @@ jobs:
           fi
 
   backend-contract:
-    name: Backend OpenAPI contract
+    name: API contract
     needs: access
     if: needs.access.outputs.configured == 'true'
     runs-on: ubuntu-24.04
@@ -71,9 +72,8 @@ jobs:
           fetch-depth: 0
           token: ${{ secrets.SUBMODULES_TOKEN }}
           persist-credentials: false
-      - name: Check that the pinned commit is merged
-        working-directory: apps/backend
-        run: git merge-base --is-ancestor HEAD origin/main
+      - name: Check that the pinned commits are merged
+        run: git submodule foreach 'git merge-base --is-ancestor HEAD origin/main'
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           version: "0.11.30"
@@ -85,7 +85,16 @@ jobs:
           uv sync --frozen
           uv run --frozen python scripts/export_openapi.py "$RUNNER_TEMP/openapi.json"
           uv run --frozen openapi-spec-validator "$RUNNER_TEMP/openapi.json"
-      # Planned: type-check the mobile client against this file once serisara-mobile exists.
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - name: Compare the mobile client's types with the contract
+        # The typed client is added with the second mobile phase.
+        if: hashFiles('apps/mobile/src/lib/api/schema.d.ts') != ''
+        working-directory: apps/mobile
+        run: |
+          npx --yes openapi-typescript@7.13.0 "$RUNNER_TEMP/openapi.json" -o src/lib/api/schema.d.ts
+          git diff --exit-code -- src/lib/api/schema.d.ts
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: openapi

@@ -9,7 +9,7 @@ Four product phases, each ending with something testers can use. No dates are se
 | 3. Discover and offline | Nearby, along-route, trips API, guide bundles | Discover feed, saved trips, offline packs, outbox sync |
 | 4. Launch polish | Reviews, load test, observability | Sinhala and Tamil, analytics, store listings |
 
-The **Backend and database** column is **Implemented** and tested locally; nothing is deployed. The mobile column is **Proposed, not started**.
+The **Backend and database** column is **Implemented** and tested locally; nothing is deployed. The mobile column is **in progress**; its status per phase is in the [mobile README](https://github.com/ChamathDilshanC/serisara-mobile#status).
 
 ## Before launch
 
