@@ -14,7 +14,8 @@
 ## Commands
 
 ```bash
-git submodule update --init --recursive   # fetch apps/backend
+bash scripts/bootstrap.sh                 # submodules, packages, local Supabase and Redis
+bash scripts/bump.sh <topic>              # pin the newest merged backend commit
 python scripts/check_docs.py              # validate Markdown links
 ```
 

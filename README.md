@@ -25,9 +25,15 @@ git config submodule.recurse true
 git config push.recurseSubmodules check
 ```
 
-If you already cloned without submodules, run `git submodule update --init --recursive`.
+You need Git, [uv](https://docs.astral.sh/uv/), Node.js and a running Docker. Then prepare everything for local work:
 
-You need Git, [uv](https://docs.astral.sh/uv/), Node.js and Docker. Setup, run, test and deploy instructions for the service are in the [backend README](https://github.com/ChamathDilshanC/serisara-backend#readme).
+```bash
+bash scripts/bootstrap.sh
+```
+
+The script fetches missing submodules, installs the Python packages, creates `.env` from the example, and starts Supabase and Redis in Docker. You can run it again at any time; it keeps your `.env` and your checked-out branches. On Windows, run it in Git Bash.
+
+Run, test and deploy instructions for the service are in the [backend README](https://github.com/ChamathDilshanC/serisara-backend#readme).
 
 ## Documentation
 

@@ -63,7 +63,8 @@ serisara/                  main repository
   apps/backend/            submodule: serisara-backend
   apps/mobile/             planned submodule: serisara-mobile
   docs/                    this documentation, ADRs, original inputs
-  scripts/                 documentation check; bootstrap and bump helpers
+  scripts/                 documentation check, bootstrap and bump helpers
+  .github/workflows/       document, secret and API contract checks
 ```
 
 The reasons are in [ADR 0001](ADR/0001-multi-repo-with-submodules.md).

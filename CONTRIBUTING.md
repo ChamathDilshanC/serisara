@@ -27,12 +27,37 @@ git config --local user.email "<an email linked to your GitHub account>"
 2. Update `main` with `git pull --ff-only`, then create `<type>/<kebab-case-name>`.
 3. Make the change with tests, file headers and docstrings.
 4. Update the affected docs in the same branch.
-5. Run the checks: `python scripts/check_docs.py` here, and the commands in the backend's quality gates document there.
+5. Run the checks: `python scripts/check_docs.py` here (CI also runs ShellCheck and Gitleaks), and the commands in the backend's quality gates document there.
 6. Stage explicit paths and commit, for example `docs(architecture): describe route caching`.
 7. Push and open a pull request with every section listed in [AGENTS.md, section 15](AGENTS.md#15-pull-requests-and-merging).
 8. Merge with a merge commit once CI and required reviews pass: `gh pr merge <n> --merge --delete-branch=false`.
 
 Never push to `main`, force-push, rewrite history, or delete a task branch, locally or on GitHub.
+
+## Move the backend pointer
+
+After a backend pull request is merged:
+
+```bash
+bash scripts/bump.sh <topic>
+```
+
+It creates `chore/bump-backend-<topic>`, commits the newest merged backend commit and prints what changed. It pushes nothing; continue with step 7.
+
+## Contract check in CI
+
+The [Contract workflow](.github/workflows/contract.yml) checks out the pinned backend, confirms that the commit is merged, and exports and validates its OpenAPI document. The backend is private, so the workflow needs a secret:
+
+1. On GitHub, open Settings, Developer settings, Fine-grained tokens, and create a token with access to **only** `serisara` and `serisara-backend`, and the single permission **Contents: Read-only**.
+2. In the `serisara` repository, open Settings, Secrets and variables, Actions, and add it as `SUBMODULES_TOKEN`.
+3. Note the expiry date. An expired token makes the job fail.
+
+Without the secret, the job is skipped with a warning. A skipped job is **not a pass**: run the same check locally in `apps/backend`.
+
+```bash
+uv run python scripts/export_openapi.py openapi.json
+uv run openapi-spec-validator openapi.json
+```
 
 ## Standards
 
