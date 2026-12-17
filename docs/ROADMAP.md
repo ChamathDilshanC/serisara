@@ -18,8 +18,8 @@ The **Backend and database** column is **Implemented** and tested locally; nothi
 - Set the daily Google Cloud quotas listed in the backend's deployment document, and budget alerts at 50, 80 and 100 percent. The app is free, so they are the last limit on its cost.
 - Move from Vercel Hobby to Pro.
 - Run the backend's manual smoke test once against the real Google APIs.
-- Build the app for Android and iOS, and test the map, offline guides, sign-in and screen readers on real phones.
-- Have native speakers review the Sinhala and Tamil texts of the app and the category names.
+- Build the app and work through the app's `docs/PHONE_TEST_PLAN.md` on a real Android phone. The build profiles are ready. The same is then needed for iOS.
+- Have native speakers review the Sinhala and Tamil texts. The review files are ready in `i18n-review/` of both repositories.
 - Set up sign-in in the hosted Supabase project: email templates with a 6-digit code, an SMTP service, the redirect URL and a Google client.
 - Before the keys of Sentry and PostHog are set, change the privacy policy, which says that both are switched off, and decide whether users are asked first.
 - Curate and publish real places. Seed data is sample data in draft.

@@ -59,6 +59,8 @@ All personas are **Assumptions**.
 | FR-016 | Stops of saved trips offline | Should | Implemented | The API returns a trip with its stops in one call. Routes are never stored, because Google's terms forbid it |
 | FR-017 | English, Sinhala and Tamil | Should | Implemented: category names, texts of the app. Native review is open | Category names and the app's texts exist in all three languages |
 | FR-018 | Usage tracking of billable calls | Must | Implemented | Every successful billable provider call is recorded |
+| FR-019 | Account deletion in the app and on the web | Must | Implemented | After a code by email, the account and everything that belongs to it are gone at once. The web page works without the app |
+| FR-020 | Terms of use and privacy policy in the app and on the web | Must | Implemented: pages and links. The texts are drafts until the owner approves them | Both open without signing in, in all three languages |
 
 ## Non-functional requirements
 

@@ -7,6 +7,8 @@
 | Layers, state, offline, Google content | `docs/MOBILE_ARCHITECTURE.md` in the app repository |
 | Tokens, components, accessibility | `docs/DESIGN_SYSTEM.md` in the app repository |
 | Commands and thresholds | `docs/QUALITY_GATES.md` in the app repository |
+| First test on a phone | `docs/PHONE_TEST_PLAN.md` in the app repository, `docs/PHONE_TESTING.md` in the backend repository |
+| Review of the Sinhala and Tamil texts | `i18n-review/` in both repositories |
 
 ## Contract with the backend
 
