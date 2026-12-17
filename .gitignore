@@ -1,0 +1,21 @@
+# Local design inputs, never published
+_inputs/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Tooling output
+node_modules/
+openapi.json
+*.log
+.tmp/
+
+# OS and editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+.claude/
+graphify-out/
