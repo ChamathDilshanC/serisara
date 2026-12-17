@@ -111,7 +111,7 @@ If the tree contains unrelated changes, leave them alone and use a Git worktree.
 
 1. Change backend code inside `apps/backend`, on a branch of `serisara-backend`. Run `git switch main` there first; commits on a detached HEAD are easily lost.
 2. Open, validate and merge the pull request in `serisara-backend`.
-3. In this repository, create `chore/bump-backend-<topic>`, commit the new pointer, and merge it through a pull request.
+3. In this repository, run `bash scripts/bump.sh <topic>`. It creates `chore/bump-backend-<topic>` and commits the new pointer. Merge it through a pull request.
 4. Never commit a pointer to a commit that is not on the submodule's `origin/main`.
 5. When the API contract changes, the order is: backend merged and deployed, then mobile types regenerated and merged, then one main-repo commit that bumps both. (Mobile part: Proposed.)
 6. Never copy submodule content into this repository.
@@ -200,7 +200,10 @@ For this repository:
 
 ```bash
 python scripts/check_docs.py    # relative links and anchors in Markdown files
+shellcheck scripts/*.sh         # shell scripts
 ```
+
+`.github/workflows/contract.yml` runs both, scans the history with Gitleaks, and validates the OpenAPI document of the pinned backend. The last job needs the secret `SUBMODULES_TOKEN`; while it is missing, the job is skipped and must be reported as **not run**. See [CONTRIBUTING.md](CONTRIBUTING.md#contract-check-in-ci). A mobile type check against the contract is **Proposed**.
 
 Performance claims need measurements. Quality scores and certifications are never claimed without running the tool.
 

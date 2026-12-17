@@ -1,0 +1,55 @@
+#!/usr/bin/env bash
+#
+# File: bootstrap.sh
+# Description: Prepares a fresh clone for backend work: submodules, Python packages, local
+#   Supabase and Redis. Safe to run again. Never touches a hosted service.
+# Usage: bash scripts/bootstrap.sh
+# Author: ChamathDilshanC
+# Created: 2026-12-17
+# Last Modified: 2026-12-17
+
+set -euo pipefail
+
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
+readonly BACKEND="apps/backend"
+
+step() { printf '\n==> %s\n' "$1"; }
+fail() { printf 'Error: %s\n' "$1" >&2; exit 1; }
+
+step "Checking tools"
+for tool in git uv npx docker; do
+  command -v "$tool" >/dev/null || fail "$tool is missing. See CONTRIBUTING.md."
+done
+docker info >/dev/null 2>&1 || fail "Docker is not running."
+
+step "Fetching submodules"
+if [[ -e "$BACKEND/.git" ]]; then
+  # An update would move a checked-out branch to the pinned commit.
+  echo "$BACKEND is already there and stays on $(git -C "$BACKEND" rev-parse --abbrev-ref HEAD)."
+else
+  git submodule update --init --recursive
+fi
+git config --local push.recurseSubmodules check
+
+cd "$BACKEND"
+
+step "Installing Python packages"
+uv sync --frozen
+
+step "Creating .env"
+if [[ -e .env ]]; then
+  echo ".env exists and is left unchanged."
+else
+  cp .env.example .env
+  echo "Created from .env.example. Fill in the Google and Supabase keys when you need them."
+fi
+
+step "Starting local Supabase"
+npx --yes supabase start >/dev/null
+echo "Running. Show addresses and keys with: npx supabase status"
+
+step "Starting local Redis"
+docker compose up --detach --wait
+
+step "Done"
+echo "Start the API with: cd $BACKEND && uv run uvicorn app.main:app --reload"
