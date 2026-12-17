@@ -7,7 +7,7 @@ How the parts of Serisara fit together. Service internals are documented in `ser
 | Main repository, governance, documentation | Implemented |
 | Backend service and database schema | Implemented, tested locally |
 | Hosted environments (Vercel, Supabase, Upstash, Google) | Proposed, nothing is deployed |
-| Mobile app | In progress; status per phase in its README |
+| Mobile app | Implemented, tested in mock mode and in a browser against the local backend. Not yet built for Android or iOS |
 
 ## System context
 
