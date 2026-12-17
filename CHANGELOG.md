@@ -6,6 +6,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Not
 
 ### Changed
 
+- Version 1 is free, without advertisements, purchases or subscriptions ([ADR 0007](docs/ADR/0007-free-app-for-v1.md)).
 - Mobile app: all planned phases are implemented. The documents list what is missing before a launch and what the app does not offer yet.
 - Offline means our own places, guides and photos, and the stops of saved trips. Routes need a connection.
 

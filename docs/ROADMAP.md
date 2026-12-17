@@ -15,7 +15,7 @@ The **Backend and database** column is **Implemented** and tested locally; nothi
 
 - Publish terms of use and a privacy policy that meet Google's requirements ([OQ-005](PRD.md#open-questions)).
 - Create hosted Supabase, Upstash and Vercel projects per environment, in Singapore.
-- Set Google Cloud quotas and budget alerts at 50, 80 and 100 percent.
+- Set the daily Google Cloud quotas listed in the backend's deployment document, and budget alerts at 50, 80 and 100 percent. The app is free, so they are the last limit on its cost.
 - Move from Vercel Hobby to Pro.
 - Run the backend's manual smoke test once against the real Google APIs.
 - Build the app for Android and iOS, and test the map, offline guides, sign-in and screen readers on real phones.

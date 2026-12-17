@@ -10,6 +10,8 @@ Serisara is a travel guide and route planner for Sri Lanka. It plans multi-stop 
 
 **Vision.** One place to plan a Sri Lankan trip that holds up on the road.
 
+**Price.** Version 1 is free, without advertisements, purchases or subscriptions ([ADR 0007](ADR/0007-free-app-for-v1.md)).
+
 ## Users
 
 All personas are **Assumptions**.
@@ -104,7 +106,7 @@ Google Maps Platform (Routes, Places), Supabase, Upstash and Vercel. Google rout
 
 | Risk | Effect | Mitigation |
 | --- | --- | --- |
-| Google cost grows with users | Bill outgrows revenue | Nothing may be cached, so: rate limits and a daily cap per user, debounce, session tokens, field masks, near-term traffic only, quotas |
+| Google cost grows with users | A bill without any income, because the app is free | Nothing may be cached, so: rate limits and daily limits per user, debounce, session tokens, field masks, near-term traffic only, quotas and budget alerts |
 | Storing Google content against its terms | Account suspension | Nothing is stored except place IDs and, for 29 days, positions; a backend test checks it |
 | Thin traffic data on rural roads | Less accurate ETAs | Tell the user when traffic data is limited |
 | Users expect offline maps and routes | Poor reviews | Say clearly what works offline; keep Mapbox as a v2 option |
@@ -115,12 +117,14 @@ Google Maps Platform (Routes, Places), Supabase, Upstash and Vercel. Google rout
 
 | ID | Question |
 | --- | --- |
-| OQ-001 | Free, ad-supported or premium? This decides how strict daily caps are. |
 | OQ-002 | Who curates the first hidden places, and how many are needed for launch? |
 | OQ-004 | Which licence, if any, should the repositories carry? |
 | OQ-005 | Who writes the public terms of use and privacy policy, and where are they hosted? Both must exist before launch and refer to the Google Maps End User Additional Terms and the Google Privacy Policy. |
 
-Answered: **OQ-003** (may Google content be cached?) on 2026-12-17: no. See [ADR 0006](ADR/0006-no-stored-google-content.md).
+Answered on 2026-12-17:
+
+- **OQ-001** (how is the app paid for?): version 1 is free, without advertisements, purchases or subscriptions. See [ADR 0007](ADR/0007-free-app-for-v1.md).
+- **OQ-003** (may Google content be cached?): no. See [ADR 0006](ADR/0006-no-stored-google-content.md).
 
 ## Success indicators
 
