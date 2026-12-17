@@ -35,7 +35,7 @@ All personas are **Assumptions**.
 
 ## Functional requirements
 
-"Backend" is the state of the API and database. Implemented means: in the repository and tested locally, with Google replaced by a mock. No hosted environment and no real Google call has been tested yet. The status of the app is in the [mobile README](https://github.com/ChamathDilshanC/serisara-mobile#status).
+"Backend" is the state of the API and database. Implemented means: in the repository and tested locally, with Google replaced by a mock. No hosted environment and no real Google call has been tested yet. The status of the app is in the [mobile README](https://github.com/ChamathDilshanC/serisara-mobile#status), and what it leaves out in [Mobile](MOBILE.md#not-in-the-app-yet).
 
 | ID | Requirement | Priority | Backend | Acceptance criteria |
 | --- | --- | --- | --- | --- |
@@ -55,7 +55,7 @@ All personas are **Assumptions**.
 | FR-014 | Favourites and local tips | Should | Implemented: tables and access rules | Stored under row level security; the app uses Supabase directly |
 | FR-015 | Offline region guide packs | Should | Implemented | Versioned bundle with places, tips and photo URLs; unchanged packs answer 304 |
 | FR-016 | Stops of saved trips offline | Should | Implemented | The API returns a trip with its stops in one call. Routes are never stored, because Google's terms forbid it |
-| FR-017 | English, Sinhala and Tamil | Should | Partly: category names exist, native review is open | Category names exist in all three languages |
+| FR-017 | English, Sinhala and Tamil | Should | Implemented: category names, texts of the app. Native review is open | Category names and the app's texts exist in all three languages |
 | FR-018 | Usage tracking of billable calls | Must | Implemented | Every successful billable provider call is recorded |
 
 ## Non-functional requirements
@@ -65,11 +65,11 @@ All personas are **Assumptions**.
 | NFR-001 | Coordinates are limited to Sri Lanka plus a margin | Implemented |
 | NFR-002 | API answers in under 10 s in all cases; p95 below 3 s | Proposed target. Provider calls are cut off after 9 s; production latency is not measured |
 | NFR-003 | Per-user and global rate limits protect provider cost | Implemented |
-| NFR-004 | Trips are private by default; logs and analytics never carry raw user coordinates | Implemented in the backend |
+| NFR-004 | Trips are private by default; logs and analytics never carry raw user coordinates | Implemented. Statistics and error reports of the app were checked for positions |
 | NFR-005 | Row level security on every table | Implemented, Verified by tests |
 | NFR-006 | API errors use one format (RFC 9457) with a request ID | Implemented |
-| NFR-007 | App meets WCAG 2.2 AA contrast, supports screen readers and text scaling | Proposed |
-| NFR-008 | All three languages render correctly, including long Sinhala and Tamil strings | Proposed |
+| NFR-007 | App meets WCAG 2.2 AA contrast, supports screen readers and text scaling | Implemented. Verified with axe-core in a browser; not tested with TalkBack or VoiceOver |
+| NFR-008 | All three languages render correctly, including long Sinhala and Tamil strings | Implemented. Verified in a browser, also with text 1.3 times as large; not tested on a phone |
 | NFR-009 | Stateless backend that scales across serverless instances | Implemented; not yet run on Vercel |
 
 ## Roles

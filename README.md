@@ -8,7 +8,7 @@ This is the main repository. It pins a tested commit of each service as a Git su
 | --- | --- | --- | --- |
 | `serisara` | `.` | System docs, decisions, shared scripts | Active |
 | [`serisara-backend`](https://github.com/ChamathDilshanC/serisara-backend) | `apps/backend` | FastAPI service, Supabase database | Version 1 API implemented, not deployed |
-| [`serisara-mobile`](https://github.com/ChamathDilshanC/serisara-mobile) | `apps/mobile` | Expo (React Native) app | In progress, no store build |
+| [`serisara-mobile`](https://github.com/ChamathDilshanC/serisara-mobile) | `apps/mobile` | Expo (React Native) app | Version 1 screens implemented, no native or store build yet |
 
 ## What it does
 

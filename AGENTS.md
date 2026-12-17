@@ -10,7 +10,7 @@ Serisara is a Sri Lankan travel guide and multi-stop route planner: live traffic
 | --- | --- | --- | --- |
 | `serisara` (main) | `.` | System docs, ADRs, shared scripts, submodule pointers | Active |
 | `serisara-backend` | `apps/backend` (Git submodule) | FastAPI service, Supabase migrations and seed | Active |
-| `serisara-mobile` | `apps/mobile` (Git submodule) | Expo app | Active, in progress |
+| `serisara-mobile` | `apps/mobile` (Git submodule) | Expo app | Active |
 
 Directory ownership in this repository:
 
