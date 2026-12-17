@@ -16,6 +16,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Not
 
 ### Added
 
+- Account deletion in the app and on the web, and drafts of the terms of use and the privacy policy, in the pinned backend and app.
+
 - Mobile app pinned at `8d08207`: home, search, place details, trip planner and routes, sign-in, saved places and trips, offline guides, three languages. Details are in the app's changelog.
 - `serisara-mobile` added as a Git submodule at `apps/mobile`. `bootstrap.sh` prepares it, `bump.sh` takes the submodule's name, and the contract workflow compares the app's generated API types with the backend.
 - The pinned backend returns details, ratings, sorting and a suggested visit time for curated places, which the app's first screens need.
