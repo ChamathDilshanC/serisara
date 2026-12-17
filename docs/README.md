@@ -1,0 +1,44 @@
+# Serisara documentation
+
+System-level documentation for product, architecture and engineering decisions. Service details live with the service, in `serisara-backend`.
+
+## Reading order
+
+1. [AGENTS.md](../AGENTS.md): engineering policy ([CLAUDE.md](../CLAUDE.md) is the Claude Code entry point)
+2. [Root README](../README.md): overview and setup
+3. [PRD](PRD.md): what we are building and the status of each requirement
+4. [Architecture](ARCHITECTURE.md): how the parts fit together
+5. [Design system](DESIGN_SYSTEM.md): proposed app UI, and interface conventions for the API
+6. [Roadmap](ROADMAP.md): phases
+7. [Mobile](MOBILE.md): planned app architecture
+8. [Contributing](../CONTRIBUTING.md), [contributors](../CONTRIBUTORS.md), [changelog](../CHANGELOG.md)
+
+## Evidence legend
+
+| Label | Meaning |
+| --- | --- |
+| **Implemented** | Present in a repository |
+| **Verified** | Confirmed by a check that was actually run |
+| **Proposed** | Recommended, not built |
+| **Assumption** | Reasonable but unconfirmed |
+| **Open Question** | Needs a decision |
+
+## Decisions
+
+| ADR | Decision | Status |
+| --- | --- | --- |
+| [0001](ADR/0001-multi-repo-with-submodules.md) | Separate repositories joined by Git submodules | Accepted |
+| [0002](ADR/0002-fastapi-on-vercel.md) | FastAPI on Vercel Functions | Accepted |
+| [0003](ADR/0003-supabase-and-postgis.md) | Supabase Postgres with PostGIS | Accepted |
+| [0004](ADR/0004-google-maps-platform-for-v1.md) | Google Maps Platform for v1 | Accepted |
+| [0005](ADR/0005-upstash-for-rate-limiting-and-cache.md) | Upstash Redis for rate limiting and cache | Accepted |
+
+Decisions that only affect the service are recorded in the backend repository under `docs/ADR/`.
+
+## Backend documents
+
+In `apps/backend` after `git submodule update --init`, or on [GitHub](https://github.com/ChamathDilshanC/serisara-backend/tree/main/docs): API specification, database schema, security, performance, deployment, testing strategy, coding standards and quality gates.
+
+## Design inputs
+
+The documents this project started from, stored unchanged: [architecture](source/SERISARA_ARCHITECTURE.md) and [tech stack](source/SERISARA_TECH_STACK.md). Where they differ from the documents above, the documents above win.
