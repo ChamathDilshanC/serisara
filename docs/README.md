@@ -8,9 +8,9 @@ System-level documentation for product, architecture and engineering decisions. 
 2. [Root README](../README.md): overview and setup
 3. [PRD](PRD.md): what we are building and the status of each requirement
 4. [Architecture](ARCHITECTURE.md): how the parts fit together
-5. [Design system](DESIGN_SYSTEM.md): proposed app UI, and interface conventions for the API
+5. [Design system](DESIGN_SYSTEM.md): shared principles and interface conventions for the API
 6. [Roadmap](ROADMAP.md): phases
-7. [Mobile](MOBILE.md): planned app architecture
+7. [Mobile](MOBILE.md): the app and its contract with the backend
 8. [Contributing](../CONTRIBUTING.md), [contributors](../CONTRIBUTORS.md), [changelog](../CHANGELOG.md)
 
 ## Evidence legend
@@ -39,6 +39,10 @@ Decisions that only affect the service are recorded in the backend repository un
 ## Backend documents
 
 In `apps/backend` after `git submodule update --init`, or on [GitHub](https://github.com/ChamathDilshanC/serisara-backend/tree/main/docs): API specification, database schema, security, performance, deployment, testing strategy, coding standards and quality gates.
+
+## Mobile documents
+
+In `apps/mobile` after `git submodule update --init`, or on [GitHub](https://github.com/ChamathDilshanC/serisara-mobile/tree/main/docs): architecture, design system, testing strategy, coding standards and quality gates.
 
 ## Design inputs
 

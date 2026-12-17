@@ -14,6 +14,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Not
 
 ### Added
 
+- `serisara-mobile` added as a Git submodule at `apps/mobile`. `bootstrap.sh` prepares it, `bump.sh` takes the submodule's name, and the contract workflow compares the app's generated API types with the backend.
 - The pinned backend returns details, ratings, sorting and a suggested visit time for curated places, which the app's first screens need.
 - Repository created with one bootstrap commit made directly on `main` (`chore: initialize repository`), because an empty repository has no branch to open a pull request against. Every later change goes through a task branch and pull request.
 - Project governance in `AGENTS.md` and `CLAUDE.md`.

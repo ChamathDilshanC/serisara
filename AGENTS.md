@@ -1,6 +1,6 @@
 # AGENTS.md: Serisara engineering governance
 
-Canonical operating manual for every person and coding agent working on Serisara. It persists the project's governance policy (version 3.2) in project-specific form. [CLAUDE.md](CLAUDE.md) imports this file. The backend adds service-specific rules in its own `AGENTS.md` (`apps/backend/AGENTS.md`); it never weakens the rules here.
+Canonical operating manual for every person and coding agent working on Serisara. It persists the project's governance policy (version 3.2) in project-specific form. [CLAUDE.md](CLAUDE.md) imports this file. The backend and the mobile app add their own rules in `apps/backend/AGENTS.md` and `apps/mobile/AGENTS.md`; they never weaken the rules here.
 
 ## 1. Purpose and repositories
 
@@ -10,9 +10,7 @@ Serisara is a Sri Lankan travel guide and multi-stop route planner: live traffic
 | --- | --- | --- | --- |
 | `serisara` (main) | `.` | System docs, ADRs, shared scripts, submodule pointers | Active |
 | `serisara-backend` | `apps/backend` (Git submodule) | FastAPI service, Supabase migrations and seed | Active |
-| `serisara-mobile` | `apps/mobile` (planned submodule) | Expo app | **Proposed, not started** |
-
-Do not create the mobile repository, scaffold Expo or add an `apps/mobile` submodule until the maintainer asks for the mobile phase.
+| `serisara-mobile` | `apps/mobile` (Git submodule) | Expo app | Active, in progress |
 
 Directory ownership in this repository:
 
@@ -64,7 +62,7 @@ Every significant technical statement in the docs carries one of these labels, d
 | **Assumption** | Reasonable but unconfirmed |
 | **Open Question** | Needs a decision |
 
-Everything about the mobile app is **Proposed**.
+The status of each part of the mobile app is in its README.
 
 ## 4. Task analysis and classification
 
@@ -90,7 +88,7 @@ Keep related changes together and unrelated changes in separate branches and pul
 
 Every task that modifies tracked files gets its own branch, in each affected repository.
 
-- Name: `<type>/<kebab-case-description>`, for example `feat/routing-service`. Submodule bumps use `chore/bump-backend-<topic>`.
+- Name: `<type>/<kebab-case-description>`, for example `feat/routing-service`. Submodule bumps use `chore/bump-<backend|mobile>-<topic>`.
 - Never implement on, commit to or push directly to `main`. The only exception was the single `chore: initialize repository` commit that created each repository's `main`.
 - Never reuse a merged branch for another task. Continue an existing branch only while its pull request is open.
 
@@ -109,11 +107,11 @@ If the tree contains unrelated changes, leave them alone and use a Git worktree.
 
 ## 6. Submodule workflow
 
-1. Change backend code inside `apps/backend`, on a branch of `serisara-backend`. Run `git switch main` there first; commits on a detached HEAD are easily lost.
-2. Open, validate and merge the pull request in `serisara-backend`.
-3. In this repository, run `bash scripts/bump.sh <topic>`. It creates `chore/bump-backend-<topic>` and commits the new pointer. Merge it through a pull request.
+1. Change code inside `apps/backend` or `apps/mobile`, on a branch of that repository. Run `git switch main` there first; commits on a detached HEAD are easily lost.
+2. Open, validate and merge the pull request in that repository.
+3. In this repository, run `bash scripts/bump.sh <backend|mobile> <topic>`. It creates `chore/bump-<name>-<topic>` and commits the new pointer. Merge it through a pull request.
 4. Never commit a pointer to a commit that is not on the submodule's `origin/main`.
-5. When the API contract changes, the order is: backend merged and deployed, then mobile types regenerated and merged, then one main-repo commit that bumps both. (Mobile part: Proposed.)
+5. When the API contract changes, the order is: backend merged and deployed, then mobile types regenerated and merged, then one main-repo commit that bumps both.
 6. Never copy submodule content into this repository.
 
 Report branches, commits, pull requests and merges separately per repository.
@@ -194,7 +192,7 @@ A Brand Book is disabled by default. Create, redesign or update `docs/BRAND_BOOK
 
 Run the project's real commands; never invent a command or a result. Cover success, invalid input, boundaries, authorization failures, timeouts and recovery. Bug fixes include a regression test where practical. Tests are deterministic and never call paid or production services.
 
-Report each check as **passed**, **failed**, **not run**, **not applicable** or **blocked by environment**. Do not merge with a failing or missing mandatory check. Backend commands and thresholds live in `apps/backend/docs/QUALITY_GATES.md`.
+Report each check as **passed**, **failed**, **not run**, **not applicable** or **blocked by environment**. Do not merge with a failing or missing mandatory check. Commands and thresholds of the submodules live in their `docs/QUALITY_GATES.md`.
 
 For this repository:
 
@@ -203,7 +201,7 @@ python scripts/check_docs.py    # relative links and anchors in Markdown files
 shellcheck scripts/*.sh         # shell scripts
 ```
 
-`.github/workflows/contract.yml` runs both, scans the history with Gitleaks, and validates the OpenAPI document of the pinned backend. The last job needs the secret `SUBMODULES_TOKEN`; while it is missing, the job is skipped and must be reported as **not run**. See [CONTRIBUTING.md](CONTRIBUTING.md#contract-check-in-ci). A mobile type check against the contract is **Proposed**.
+`.github/workflows/contract.yml` runs both, scans the history with Gitleaks, validates the OpenAPI document of the pinned backend and compares the mobile app's generated types with it. The last job needs the secret `SUBMODULES_TOKEN`; while it is missing, the job is skipped and must be reported as **not run**. See [CONTRIBUTING.md](CONTRIBUTING.md#contract-check-in-ci).
 
 Performance claims need measurements. Quality scores and certifications are never claimed without running the tool.
 

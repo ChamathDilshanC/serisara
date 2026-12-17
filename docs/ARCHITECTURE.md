@@ -7,7 +7,7 @@ How the parts of Serisara fit together. Service internals are documented in `ser
 | Main repository, governance, documentation | Implemented |
 | Backend service and database schema | Implemented, tested locally |
 | Hosted environments (Vercel, Supabase, Upstash, Google) | Proposed, nothing is deployed |
-| Mobile app | Proposed, not started |
+| Mobile app | In progress; status per phase in its README |
 
 ## System context
 
@@ -15,9 +15,9 @@ Only the backend calls the paid map APIs. The app talks to Supabase directly for
 
 ```mermaid
 flowchart LR
-  subgraph device["Phone (Proposed)"]
+  subgraph device["Phone"]
     app["Serisara app<br/>Expo, React Native"]
-    local["SQLite, MMKV, SecureStore"]
+    local["SQLite, SecureStore"]
     app --- local
   end
 
@@ -61,7 +61,7 @@ flowchart LR
 ```text
 serisara/                  main repository
   apps/backend/            submodule: serisara-backend
-  apps/mobile/             planned submodule: serisara-mobile
+  apps/mobile/             submodule: serisara-mobile
   docs/                    this documentation, ADRs, original inputs
   scripts/                 documentation check, bootstrap and bump helpers
   .github/workflows/       document, secret and API contract checks
@@ -77,7 +77,7 @@ The reasons are in [ADR 0001](ADR/0001-multi-repo-with-submodules.md).
 | Data, auth, files | Supabase, PostGIS | [ADR 0003](ADR/0003-supabase-and-postgis.md) |
 | Maps, routes, places | Google Maps Platform | [ADR 0004](ADR/0004-google-maps-platform-for-v1.md) |
 | Limits and cache | Upstash Redis | [ADR 0005](ADR/0005-upstash-for-rate-limiting-and-cache.md) |
-| App | Expo, NativeWind | Proposed, see [MOBILE.md](MOBILE.md) |
+| App | Expo, NativeWind | See [MOBILE.md](MOBILE.md) |
 
 ## Backend layers
 
@@ -98,7 +98,7 @@ Routers depend on services, services on the database layer and on provider inter
 ```mermaid
 sequenceDiagram
   autonumber
-  participant App as App (Proposed)
+  participant App
   participant API as FastAPI
   participant Redis as Upstash Redis
   participant Google as Google Routes API
