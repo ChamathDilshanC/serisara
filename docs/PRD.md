@@ -119,11 +119,11 @@ Google Maps Platform (Routes, Places), Supabase, Upstash and Vercel. Google rout
 | --- | --- |
 | OQ-002 | Who curates the first hidden places, and how many are needed for launch? |
 | OQ-004 | Which licence, if any, should the repositories carry? |
-| OQ-005 | Who writes the public terms of use and privacy policy, and where are they hosted? Both must exist before launch and refer to the Google Maps End User Additional Terms and the Google Privacy Policy. |
 
 Answered on 2026-12-17:
 
 - **OQ-001** (how is the app paid for?): version 1 is free, without advertisements, purchases or subscriptions. See [ADR 0007](ADR/0007-free-app-for-v1.md).
+- **OQ-005** (who writes the terms of use and the privacy policy, and where are they?): drafts are written in three languages, and the owner's review is pending. The backend serves them at `/legal/terms` and `/legal/privacy`. Its `legal/README.md` lists what has to happen before launch.
 - **OQ-003** (may Google content be cached?): no. See [ADR 0006](ADR/0006-no-stored-google-content.md).
 
 ## Success indicators

@@ -13,17 +13,15 @@ The **Backend and database** column is **Implemented** and tested locally; nothi
 
 ## Before launch
 
-- Publish terms of use and a privacy policy that meet Google's requirements ([OQ-005](PRD.md#open-questions)).
+- Review the drafts of the terms of use and the privacy policy, ideally with a lawyer, and fill in the owner's details. The steps are in the backend's `legal/README.md`.
 - Create hosted Supabase, Upstash and Vercel projects per environment, in Singapore.
 - Set the daily Google Cloud quotas listed in the backend's deployment document, and budget alerts at 50, 80 and 100 percent. The app is free, so they are the last limit on its cost.
 - Move from Vercel Hobby to Pro.
 - Run the backend's manual smoke test once against the real Google APIs.
 - Build the app for Android and iOS, and test the map, offline guides, sign-in and screen readers on real phones.
 - Have native speakers review the Sinhala and Tamil texts of the app and the category names.
-- Offer account deletion inside the app. Both stores require it, and the API has no endpoint for it yet.
 - Set up sign-in in the hosted Supabase project: email templates with a 6-digit code, an SMTP service, the redirect URL and a Google client.
-- Name Sentry and PostHog in the privacy policy before their keys are set, and decide whether users are asked first.
-- Check how long Vercel keeps request logs, because some query strings contain coordinates.
+- Before the keys of Sentry and PostHog are set, change the privacy policy, which says that both are switched off, and decide whether users are asked first.
 - Curate and publish real places. Seed data is sample data in draft.
 
 ## Later (Proposed)
