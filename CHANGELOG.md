@@ -14,6 +14,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Not
 
 ### Added
 
+- The pinned backend returns details, ratings, sorting and a suggested visit time for curated places, which the app's first screens need.
 - Repository created with one bootstrap commit made directly on `main` (`chore: initialize repository`), because an empty repository has no branch to open a pull request against. Every later change goes through a task branch and pull request.
 - Project governance in `AGENTS.md` and `CLAUDE.md`.
 - System documentation: PRD, architecture, design system, roadmap, planned mobile app, and ADRs 0001 to 0005.
