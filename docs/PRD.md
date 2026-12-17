@@ -35,42 +35,42 @@ All personas are **Assumptions**.
 
 ## Functional requirements
 
-"Backend" is the state of the API and database. The mobile part of every requirement is **Proposed**.
+"Backend" is the state of the API and database. Implemented means: in the repository and tested locally, with Google replaced by a mock. No hosted environment and no real Google call has been tested yet. The mobile part of every requirement is **Proposed**.
 
 | ID | Requirement | Priority | Backend | Acceptance criteria |
 | --- | --- | --- | --- | --- |
-| FR-001 | Sign in with email OTP or Google through Supabase Auth | Must | Proposed | A valid Supabase JWT is accepted; expired, forged, wrong-audience or wrong-issuer tokens get 401 |
-| FR-002 | Place autocomplete biased to the user's location | Must | Proposed | Suggestions for a typed query are limited to Sri Lanka, and one search session can share one billing token |
-| FR-003 | Place details | Must | Proposed | Details for a Google place ID return only the fields the app shows |
-| FR-004 | Create, read, update and delete trips with ordered stops | Must | Proposed | At most 10 stops; only the owner can access a trip through the API; a retried create never duplicates a trip |
-| FR-005 | Optimise stop order | Must | Proposed | Runs only when asked; the response gives the new order |
-| FR-006 | Traffic-aware route with alternatives | Must | Proposed | Up to 3 ranked, labelled routes; alternatives only when there are no intermediate stops (provider limit) |
-| FR-007 | Traffic per segment and delay | Must | Proposed | Segments carry a speed class; delay is duration minus traffic-free duration |
-| FR-008 | ETA per stop | Must | Proposed | Includes planned dwell time; expressed in Asia/Colombo time |
-| FR-009 | Travel-time matrix between points | Should | Proposed | Returns a time and distance for each reachable pair |
-| FR-010 | Route preview, step list and hand-off to Google Maps or Waze | Must | Proposed | Step instructions are available on request; the hand-off itself is app-only |
-| FR-011 | Hidden places near a point, filtered by category | Must | Proposed | Only published places, nearest first |
-| FR-012 | Hidden places along a route | Must | Proposed | Published hidden gems within the requested distance of the route line |
-| FR-013 | Reviews and ratings | Should | Proposed | Rating 1 to 5; one review per user per place |
-| FR-014 | Favourites and local tips | Should | Proposed | Stored under row level security; the app uses Supabase directly |
-| FR-015 | Offline region guide packs | Should | Proposed | Versioned bundle with places, tips and photo URLs; unchanged packs answer 304 |
-| FR-016 | Saved trips and last route offline | Should | Proposed | The API returns a trip with its last saved route in one call |
-| FR-017 | English, Sinhala and Tamil | Should | Proposed | Category names exist in all three languages |
-| FR-018 | Usage tracking of billable calls | Must | Proposed | Every successful billable provider call is recorded |
+| FR-001 | Sign in with email OTP or Google through Supabase Auth | Must | Implemented: token check. Sign-in providers are set up per hosted project | A valid Supabase JWT is accepted; expired, forged, wrong-audience or wrong-issuer tokens get 401 |
+| FR-002 | Place autocomplete biased to the user's location | Must | Implemented | Suggestions for a typed query are limited to Sri Lanka, and one search session can share one billing token |
+| FR-003 | Place details | Must | Implemented | Details for a Google place ID return only the fields the app shows |
+| FR-004 | Create, read, update and delete trips with ordered stops | Must | Implemented | At most 10 stops; only the owner can access a trip through the API; a retried create never duplicates a trip |
+| FR-005 | Optimise stop order | Must | Implemented | Runs only when asked; the response gives the new order |
+| FR-006 | Traffic-aware route with alternatives | Must | Implemented | Up to 3 ranked, labelled routes; alternatives only when there are no intermediate stops (provider limit) |
+| FR-007 | Traffic per segment and delay | Must | Implemented | Segments carry a speed class; delay is duration minus traffic-free duration |
+| FR-008 | ETA per stop | Must | Implemented | Includes planned dwell time; expressed in Asia/Colombo time |
+| FR-009 | Travel-time matrix between points | Should | Implemented | Returns a time and distance for each reachable pair |
+| FR-010 | Route preview, step list and hand-off to Google Maps or Waze | Must | Implemented | Step instructions are available on request; the hand-off itself is app-only |
+| FR-011 | Hidden places near a point, filtered by category | Must | Implemented | Only published places, nearest first |
+| FR-012 | Hidden places along a route | Must | Implemented | Published hidden gems within the requested distance of the route line |
+| FR-013 | Reviews and ratings | Should | Implemented | Rating 1 to 5; one review per user per place |
+| FR-014 | Favourites and local tips | Should | Implemented: tables and access rules | Stored under row level security; the app uses Supabase directly |
+| FR-015 | Offline region guide packs | Should | Implemented | Versioned bundle with places, tips and photo URLs; unchanged packs answer 304 |
+| FR-016 | Saved trips and last route offline | Should | Implemented | The API returns a trip with its last saved route in one call |
+| FR-017 | English, Sinhala and Tamil | Should | Partly: category names exist, native review is open | Category names exist in all three languages |
+| FR-018 | Usage tracking of billable calls | Must | Implemented | Every successful billable provider call is recorded |
 
 ## Non-functional requirements
 
 | ID | Requirement | State |
 | --- | --- | --- |
-| NFR-001 | Coordinates are limited to Sri Lanka plus a margin | Proposed |
-| NFR-002 | API answers in under 10 s in all cases; p95 below 3 s | Proposed target |
-| NFR-003 | Per-user and global rate limits protect provider cost | Proposed |
-| NFR-004 | Trips are private by default; logs and analytics never carry raw user coordinates | Proposed |
-| NFR-005 | Row level security on every table | Proposed |
-| NFR-006 | API errors use one format (RFC 9457) with a request ID | Proposed |
+| NFR-001 | Coordinates are limited to Sri Lanka plus a margin | Implemented |
+| NFR-002 | API answers in under 10 s in all cases; p95 below 3 s | Proposed target. Provider calls are cut off after 9 s; production latency is not measured |
+| NFR-003 | Per-user and global rate limits protect provider cost | Implemented |
+| NFR-004 | Trips are private by default; logs and analytics never carry raw user coordinates | Implemented in the backend |
+| NFR-005 | Row level security on every table | Implemented, Verified by tests |
+| NFR-006 | API errors use one format (RFC 9457) with a request ID | Implemented |
 | NFR-007 | App meets WCAG 2.2 AA contrast, supports screen readers and text scaling | Proposed |
 | NFR-008 | All three languages render correctly, including long Sinhala and Tamil strings | Proposed |
-| NFR-009 | Stateless backend that scales across serverless instances | Proposed |
+| NFR-009 | Stateless backend that scales across serverless instances | Implemented; not yet run on Vercel |
 
 ## Roles
 

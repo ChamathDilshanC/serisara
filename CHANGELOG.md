@@ -12,4 +12,5 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Not
 - `scripts/check_docs.py` to validate relative links in Markdown files.
 - `scripts/bootstrap.sh` to prepare a fresh clone and `scripts/bump.sh` to move the backend pointer.
 - Contract workflow: links, shell scripts, secret scan, and the OpenAPI document of the pinned backend. The last one is skipped until `SUBMODULES_TOKEN` is configured.
+- Backend version 1 foundation pinned at `236d7b6`: database, sign-in checks, limits and cache, routing, places, discovery, reviews, trips, offline packs, observability and a load test. Details are in the backend's changelog.
 - `serisara-backend` added as a Git submodule at `apps/backend`.
