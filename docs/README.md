@@ -33,6 +33,7 @@ System-level documentation for product, architecture and engineering decisions. 
 | [0004](ADR/0004-google-maps-platform-for-v1.md) | Google Maps Platform for v1 | Accepted |
 | [0005](ADR/0005-upstash-for-rate-limiting-and-cache.md) | Upstash Redis for rate limiting and cache | Accepted, narrowed by 0006 |
 | [0006](ADR/0006-no-stored-google-content.md) | No stored Google Maps content | Accepted |
+| [0007](ADR/0007-free-app-for-v1.md) | Version 1 is free, without ads or purchases | Accepted |
 
 Decisions that only affect the service are recorded in the backend repository under `docs/ADR/`.
 
