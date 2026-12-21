@@ -24,6 +24,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Not
 
 ### Added
 
+- Logo, app icons, favicons and share image in `brand/`, with a short [brand guide](docs/BRAND.md).
 - The first 32 places of our own across Sri Lanka, with names in English, Sinhala and Tamil, aliases and descriptions. Their Tamil names need a review, and they have no photos yet. Pinned: backend `f11bd95`.
 - Explore: places around the user or a town, our own first, then those of Geoapify ([ADR 0011](docs/ADR/0011-explore-nearby.md)). First pinned with backend `f0115b6` and app `2567140`.
 - Weather from MET Norway at places, in Explore and at each stop of a route ([ADR 0010](docs/ADR/0010-weather-from-met-norway.md)).

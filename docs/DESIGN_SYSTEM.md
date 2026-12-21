@@ -9,7 +9,7 @@ The app's visual design, its tokens, components, states and accessibility rules 
 3. **Readable in three languages.** Layouts allow for longer Sinhala and Tamil text and taller line heights.
 4. **Colour is never the only signal.** Text or an icon always says the same.
 
-There is no Brand Book. Creating one needs an explicit request ([AGENTS.md](../AGENTS.md#brand-book-strictly-opt-in)).
+The logo, brand colours and fonts are in the short [brand guide](BRAND.md). There is no Brand Book. Creating one needs an explicit request ([AGENTS.md](../AGENTS.md#brand-book-strictly-opt-in)).
 
 ## API interface conventions
 
