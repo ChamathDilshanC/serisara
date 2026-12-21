@@ -7,11 +7,11 @@ How the parts of Serisara fit together. Service internals are documented in `ser
 | Main repository, governance, documentation | Implemented |
 | Backend service and database schema | Implemented, tested locally |
 | Hosted environment (Vercel, Supabase, Upstash) | One, used for testing. **Verified** on 2026-12-21: migrations applied, readiness check passes. No production environment yet |
-| Mobile app | Implemented, tested in mock mode and in a browser against the local backend. Not yet built for Android or iOS |
+| Mobile app | Implemented, tested in mock mode and in a browser against the local backend. An older development build ran on an iPhone; none for Android yet |
 
 ## System context
 
-Only the backend calls the map provider. The app talks to Supabase directly for sign-in and for its own rows under row level security.
+Only the backend calls the map provider and the weather service. The app talks to Supabase directly for sign-in and for its own rows under row level security.
 
 ```mermaid
 flowchart LR
@@ -34,6 +34,7 @@ flowchart LR
   redis[("Upstash Redis<br/>Singapore")]
 
   geoapify["Geoapify<br/>places, routes"]
+  met["MET Norway<br/>weather"]
 
   nav["Google Maps or Waze"]
   sentry["Sentry"]
@@ -47,6 +48,7 @@ flowchart LR
   api -- "signed URLs" --> storage
   api -- "limits, credits, caches, HTTPS" --> redis
   api -- "server key" --> geoapify
+  api -- "areas of 5 km" --> met
   api -. "errors" .-> sentry
 ```
 
@@ -70,6 +72,7 @@ The reasons are in [ADR 0001](ADR/0001-multi-repo-with-submodules.md).
 | API | FastAPI, Pydantic v2, Python 3.12, Vercel | [ADR 0002](ADR/0002-fastapi-on-vercel.md) |
 | Data, auth, files | Supabase, PostGIS | [ADR 0003](ADR/0003-supabase-and-postgis.md) |
 | Places, routes | Geoapify | [ADR 0008](ADR/0008-geoapify-for-places-and-routes.md) |
+| Weather | MET Norway | [ADR 0010](ADR/0010-weather-from-met-norway.md) |
 | Map, navigation | Links to Google Maps and Waze | [ADR 0009](ADR/0009-map-and-navigation-through-links.md) |
 | Limits and cache | Upstash Redis | [ADR 0005](ADR/0005-upstash-for-rate-limiting-and-cache.md) |
 | App | Expo, NativeWind | See [MOBILE.md](MOBILE.md) |
@@ -117,12 +120,14 @@ sequenceDiagram
   end
 ```
 
-**ETA of a stop** is the departure time plus the durations of all legs so far plus the dwell time at each earlier stop.
+**ETA of a stop** is the departure time plus the durations of all legs so far plus the dwell time at each earlier stop. The departure is now, or a time the user chose within the next nine days. The app then asks for the weather at each stop at that time.
 
 ## Other data flows (Implemented)
 
 - **Saved trip:** the API checks ownership, then writes a trip and its stops in one transaction. A trip has no stored route. Each stop has its position, and a name or a link to one of our own places.
 - **Search:** our own places come first, matched by name in Postgres. Suggestions of Geoapify follow, cached for 7 days.
+- **Explore:** places within 5 to 50 km of a point. Our own come from Postgres, others from Geoapify for signed-in users only, cached for 30 days. If Geoapify fails or the credits are used up, the answer still has our own ([ADR 0011](ADR/0011-explore-nearby.md)).
+- **Weather:** one forecast for each area of about 5 km, from Redis or MET Norway. It is asked for again after 3 hours ([ADR 0010](ADR/0010-weather-from-met-norway.md)).
 - **Discover:** PostGIS functions answer "near a point" and "along a line" from our own published places. No provider cost.
 - **Offline bundle:** one response with a region's own places, tips and signed photo URLs, with an ETag based on the region version. Routes need a connection.
 - **Sign-up:** a database trigger creates the profile row.
@@ -155,6 +160,7 @@ erDiagram
 | App to Supabase | Publishable key plus row level security |
 | API to Postgres | Pooler role that bypasses row level security, so the API enforces ownership in code |
 | API to Geoapify | Server key, never sent to a client. It is part of the address, so addresses are never logged. Requests carry search words and positions, but not who asks |
+| API to MET Norway | A contact address in the `User-Agent`, as its terms ask. Requests carry the middle of an area, nothing about the user |
 | App to Google Maps or Waze | Links with coordinates, opened only after a tap |
 | API to Redis | REST token; entries hold no identity beyond a user ID in limiter keys |
 
@@ -165,7 +171,8 @@ Secrets exist only in the host's environment variables. The app contains only pu
 | Failure | Result |
 | --- | --- |
 | Geoapify timeout or 5xx | One retry inside a total time budget, then 502 |
-| Daily credits used up | 503 for search and routes until midnight UTC; answers in the cache still work |
+| Daily credits used up | 503 for search and routes until midnight UTC; answers in the cache still work. Explore shows our own places |
+| MET Norway down or refusing | A forecast of up to 12 hours before, then none. Everything else works |
 | Redis down | Reads continue without limits; calls to Geoapify are refused with 503, because the budget cannot be checked |
 | Database down | Readiness check fails; data endpoints return an error |
 

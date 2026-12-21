@@ -19,10 +19,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Not
 
 ### Fixed
 
+- The pinned app no longer warns when a loading shape disappears, and shows these shapes in browsers.
 - The pinned backend no longer stores Google Maps content, which Google's terms forbid. See [ADR 0006](docs/ADR/0006-no-stored-google-content.md).
 
 ### Added
 
+- Explore: places around the user or a town, our own first, then those of Geoapify ([ADR 0011](docs/ADR/0011-explore-nearby.md)). Pinned: backend `f0115b6`, app `2567140`.
+- Weather from MET Norway at places, in Explore and at each stop of a route ([ADR 0010](docs/ADR/0010-weather-from-met-norway.md)).
+- A start time for trips: now, or a time within the next nine days.
 - Files for a review of the Sinhala and Tamil texts by native speakers, and build profiles, guides and a test plan for a first test on a phone, in the pinned backend and app.
 - Account deletion in the app and on the web, and drafts of the terms of use and the privacy policy, in the pinned backend and app.
 - Mobile app pinned at `8d08207`: home, search, place details, trip planner and routes, sign-in, saved places and trips, offline guides, three languages. Details are in the app's changelog.

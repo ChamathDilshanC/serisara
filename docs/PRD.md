@@ -4,7 +4,7 @@ Status labels are defined in the [documentation index](README.md#evidence-legend
 
 ## Summary
 
-Serisara is a travel guide and route planner for Sri Lanka. It plans multi-stop trips with an estimated arrival time per stop, opens Google Maps or Waze for the map, live traffic and navigation, and helps travellers find hidden places from a curated local database. Saved stops and guides stay usable without a connection; routes need one.
+Serisara is a travel guide and route planner for Sri Lanka. It plans multi-stop trips with an estimated arrival time per stop, opens Google Maps or Waze for the map, live traffic and navigation, and helps travellers find hidden places from a curated local database. It shows the weather at places and at the stops of a trip. Saved stops and guides stay usable without a connection; routes need one.
 
 **Problem.** Planning a day with several stops in Sri Lanka means juggling a map app, blog posts and messages from friends. General map apps handle multi-stop timing poorly, rarely surface lesser-known places, and are weak where coverage drops, such as the hill country. (**Assumption**: not yet validated with user research.)
 
@@ -37,7 +37,7 @@ All personas are **Assumptions**.
 
 ## Functional requirements
 
-"Backend" is the state of the API and database. Implemented means: in the repository and tested automatically, with Geoapify replaced by a mock. Real answers of Geoapify were checked with a script on 2026-12-21. The API runs in one hosted environment for testing, where only its readiness was checked. The status of the app is in the [mobile README](https://github.com/ChamathDilshanC/serisara-mobile#status), and what it leaves out in [Mobile](MOBILE.md#not-in-the-app-yet).
+"Backend" is the state of the API and database. Implemented means: in the repository and tested automatically, with Geoapify replaced by a mock. Real answers of Geoapify and MET Norway were checked with a script on 2026-12-21. The API runs in one hosted environment for testing. There, its readiness, the weather, and Explore as a guest were checked with real requests. The status of the app is in the [mobile README](https://github.com/ChamathDilshanC/serisara-mobile#status), and what it leaves out in [Mobile](MOBILE.md#not-in-the-app-yet).
 
 | ID | Requirement | Priority | Backend | Acceptance criteria |
 | --- | --- | --- | --- | --- |
@@ -61,6 +61,9 @@ All personas are **Assumptions**.
 | FR-018 | Usage tracking and daily limit of provider calls | Must | Implemented | Every provider call is recorded, and none is made once the day's credits are used up |
 | FR-019 | Account deletion in the app and on the web | Must | Implemented | After a code by email, the account and everything that belongs to it are gone at once. The web page works without the app |
 | FR-020 | Terms of use and privacy policy in the app and on the web | Must | Implemented: pages and links. The texts are drafts until the owner approves them | Both open without signing in, in all three languages |
+| FR-021 | Weather at a place, in lists and at each stop of a route | Should | Implemented | Now, 24 hours and up to 7 days, with rain in millimetres and in words. A stop shows the weather at its arrival time. Without a forecast, everything else works |
+| FR-022 | Explore: places around the user or a town | Should | Implemented | Within 5, 10, 25 or 50 km, by kind. Our own places first. Guests and used-up credits still get our own places |
+| FR-023 | Start time of a trip | Should | Implemented | Now, or a time within the next nine days. Arrival times count from it, and it is saved with the trip |
 
 ## Non-functional requirements
 
@@ -80,27 +83,28 @@ All personas are **Assumptions**.
 
 | Role | Can do |
 | --- | --- |
-| Anonymous | Browse published places, nearby and along a route |
+| Anonymous | Browse published places, nearby and along a route, and see the weather |
 | Signed-in user | Everything above, plus search, routing, own trips, reviews, tips, favourites and guide packs |
 | Admin (`app_metadata.role = admin`) | Create, edit and publish places, categories, photos and regions |
 
 ## Main workflows
 
 1. **Plan a trip:** search, add stops, reorder or optimise, choose options, compute, save, hand off to navigation.
-2. **Discover:** open the feed or map, filter by category, open a place, add it to a trip.
+2. **Discover:** open the feed or Explore, choose an area and a kind, open a place, add it to a trip.
 3. **Go offline:** download a region pack, open the stops of a saved trip without a connection, edit them, sync later with an idempotency key. The route is computed again once online.
 
 ## Edge cases
 
 - Departure in the past, or days ahead.
 - No road between two points.
+- A stop so far ahead that there is no forecast.
 - Provider timeout, error or used-up credits.
 - The same create request sent twice.
 - A search in Sinhala or Tamil that finds nothing: the app suggests the English name.
 
 ## Dependencies and constraints
 
-Geoapify (places and routes, with OpenStreetMap data), Supabase, Upstash and Vercel. Geoapify's free plan allows 3,000 credits a day and needs visible credits for Geoapify and OpenStreetMap. Google Maps and Waze are opened through links and need no account of ours. Vercel's Hobby plan is for non-commercial use only, so production needs Pro.
+Geoapify (places and routes, with OpenStreetMap data), MET Norway (weather), Supabase, Upstash and Vercel. Geoapify's free plan allows 3,000 credits a day and needs visible credits for Geoapify and OpenStreetMap. MET Norway needs a visible credit and a contact address. Google Maps and Waze are opened through links and need no account of ours. Vercel's Hobby plan is for non-commercial use only, so production needs Pro.
 
 ## Risks
 
@@ -109,6 +113,7 @@ Geoapify (places and routes, with OpenStreetMap data), Supabase, Upstash and Ver
 | Many users share 3,000 free credits a day | Search and routes stop until the next day | Caches, a limit per user, our own places first, a pause before each search; then a paid plan as a deliberate decision |
 | Missing or wrong places in OpenStreetMap, above all for Sinhala names | People do not find a place | Our own places with names in three languages, a minimum confidence, a hint to try the English name |
 | No live traffic in our times | Late arrivals at rush hour | Label every time as an estimate, and open Google Maps for live traffic |
+| The forecast is wrong, above all in the hill country | People get wet, or stay at home for nothing | Rain in millimetres and words, no false precision, and the name of the source |
 | Users expect offline maps and routes | Poor reviews | Say clearly what works offline |
 | Serverless cold starts | Slow first request | Small bundle, lazy connections |
 | Poor hidden-place data | Wrong or unsafe locations | Draft status and admin review before publishing |

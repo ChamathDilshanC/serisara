@@ -36,6 +36,8 @@ System-level documentation for product, architecture and engineering decisions. 
 | [0007](ADR/0007-free-app-for-v1.md) | Version 1 is free, without ads or purchases | Accepted, cost part replaced by 0008 |
 | [0008](ADR/0008-geoapify-for-places-and-routes.md) | Geoapify for places and routes | Accepted |
 | [0009](ADR/0009-map-and-navigation-through-links.md) | Map and navigation through Google Maps links | Accepted |
+| [0010](ADR/0010-weather-from-met-norway.md) | Weather from MET Norway | Accepted |
+| [0011](ADR/0011-explore-nearby.md) | Explore nearby, our own places first | Accepted |
 
 Decisions that only affect the service are recorded in the backend repository under `docs/ADR/`.
 

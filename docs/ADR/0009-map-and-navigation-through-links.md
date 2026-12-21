@@ -24,6 +24,6 @@ Without Google Maps Platform ([ADR 0008](0008-geoapify-for-places-and-routes.md)
 - The times in Google Maps can differ from ours, because Google knows the live traffic.
 - When a link is opened, Google or Waze receives the coordinates of the stops. The privacy policy says so.
 - A person who has neither app sees the route in the browser.
-- **Not verified:** the links on a real phone. The app's `docs/PHONE_TEST_PLAN.md` has the tests.
+- **Verified** on 2026-12-21 by the maintainer on an iPhone: the links open Google Maps. From Colombo to Kandy it offered two routes, by hand three, which is good enough. Android and trips with stops in between are **not verified**. The app's `docs/PHONE_TEST_PLAN.md` has the tests.
 
 Source: [Google Maps URLs](https://developers.google.com/maps/documentation/urls/get-started).

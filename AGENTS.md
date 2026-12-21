@@ -4,7 +4,7 @@ Canonical operating manual for every person and coding agent working on Serisara
 
 ## 1. Purpose and repositories
 
-Serisara is a Sri Lankan travel guide and multi-stop route planner: estimated arrival times, hand-over to Google Maps or Waze, hidden places, offline guides.
+Serisara is a Sri Lankan travel guide and multi-stop route planner: estimated arrival times, hand-over to Google Maps or Waze, hidden places, places nearby, weather, offline guides.
 
 | Repository | Path here | Holds | Status |
 | --- | --- | --- | --- |

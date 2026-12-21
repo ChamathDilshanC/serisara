@@ -1,15 +1,16 @@
 # Roadmap
 
-Four product phases, each ending with something testers can use. No dates are set.
+Four product phases and one addition, each ending with something testers can use. No dates are set.
 
 | Phase | Backend and database | Mobile app |
 | --- | --- | --- |
 | 1. Foundation | Service skeleton, health checks, schema, auth, CI | App shell with tabs and NativeWind |
 | 2. Routing core | Search, routes, rate limits and a credit budget | Trip planner, estimated times, hand-over to Google Maps and Waze |
 | 3. Discover and offline | Nearby, along-route, trips API, guide bundles | Discover feed, saved trips, offline packs, outbox sync |
+| 3b. Explore and weather | Places around a point, forecasts of MET Norway | Tab Explore, weather at places and stops, start time of a trip |
 | 4. Launch polish | Reviews, load test, observability | Sinhala and Tamil, analytics, store listings |
 
-The **Backend and database** column is **Implemented** and runs in one hosted environment for testing. The **Mobile app** column is **Implemented** except for the store listings, and has not run on a phone yet. What the app does not offer yet is listed in [Mobile](MOBILE.md#not-in-the-app-yet).
+The **Backend and database** column is **Implemented** and runs in one hosted environment for testing. The **Mobile app** column is **Implemented** except for the store listings, and the newest parts, Explore, weather and start time, have not run on a phone yet. What the app does not offer yet is listed in [Mobile](MOBILE.md#not-in-the-app-yet).
 
 ## Before launch
 
@@ -22,7 +23,7 @@ The **Backend and database** column is **Implemented** and runs in one hosted en
 - Have native speakers review the Sinhala and Tamil texts, and the Tamil names of places. The review files are ready in `i18n-review/` of both repositories.
 - Set up sign-in in the hosted Supabase project: email templates with a 6-digit code, an SMTP service, the redirect URL and a Google client.
 - Before the keys of Sentry and PostHog are set, change the privacy policy, which says that both are switched off, and decide whether users are asked first.
-- Curate and publish real places. Seed data is sample data in draft.
+- Curate and publish real places, first of all the famous temples, which Explore shows only if they are ours. Seed data is sample data in draft.
 
 ## Later (Proposed)
 
