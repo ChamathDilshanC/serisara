@@ -24,7 +24,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Not
 
 ### Added
 
-- Explore: places around the user or a town, our own first, then those of Geoapify ([ADR 0011](docs/ADR/0011-explore-nearby.md)). Pinned: backend `f0115b6`, app `2567140`.
+- The first 32 places of our own across Sri Lanka, with names in English, Sinhala and Tamil, aliases and descriptions. Their Tamil names need a review, and they have no photos yet. Pinned: backend `f11bd95`.
+- Explore: places around the user or a town, our own first, then those of Geoapify ([ADR 0011](docs/ADR/0011-explore-nearby.md)). First pinned with backend `f0115b6` and app `2567140`.
 - Weather from MET Norway at places, in Explore and at each stop of a route ([ADR 0010](docs/ADR/0010-weather-from-met-norway.md)).
 - A start time for trips: now, or a time within the next nine days.
 - Files for a review of the Sinhala and Tamil texts by native speakers, and build profiles, guides and a test plan for a first test on a phone, in the pinned backend and app.

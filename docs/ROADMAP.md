@@ -23,7 +23,7 @@ The **Backend and database** column is **Implemented** and runs in one hosted en
 - Have native speakers review the Sinhala and Tamil texts, and the Tamil names of places. The review files are ready in `i18n-review/` of both repositories.
 - Set up sign-in in the hosted Supabase project: email templates with a 6-digit code, an SMTP service, the redirect URL and a Google client.
 - Before the keys of Sentry and PostHog are set, change the privacy policy, which says that both are switched off, and decide whether users are asked first.
-- Curate and publish real places, first of all the famous temples, which Explore shows only if they are ours. Seed data is sample data in draft.
+- Add photos and more places. The first 32 are published, famous temples included, but have no photos. The database stores the licence and source of a photo; the API and the app must show them before the first photo from Wikimedia Commons.
 
 ## Later (Proposed)
 

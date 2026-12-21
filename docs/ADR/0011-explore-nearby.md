@@ -24,7 +24,7 @@ People want to see what is around them or around a town they will visit, not onl
 
 ## Consequences
 
-- In "All", temples come from our own places only, because the provider knows thousands. **The Temple of the Tooth and other famous temples have to be added as places of our own.**
+- In "All", temples come from our own places only, because the provider knows thousands. **The Temple of the Tooth and other famous temples have to be added as places of our own.** The first 32 places followed on 2026-12-21.
 - Quality depends on OpenStreetMap. Entries without a name, statues and duplicates are left out.
 - A user has credits for about 50 new searches a day, less what routes and place search use.
 - **Not verified:** the screen on a phone, and a search on the hosted API as a signed-in user.
