@@ -30,10 +30,12 @@ System-level documentation for product, architecture and engineering decisions. 
 | [0001](ADR/0001-multi-repo-with-submodules.md) | Separate repositories joined by Git submodules | Accepted |
 | [0002](ADR/0002-fastapi-on-vercel.md) | FastAPI on Vercel Functions | Accepted |
 | [0003](ADR/0003-supabase-and-postgis.md) | Supabase Postgres with PostGIS | Accepted |
-| [0004](ADR/0004-google-maps-platform-for-v1.md) | Google Maps Platform for v1 | Accepted |
-| [0005](ADR/0005-upstash-for-rate-limiting-and-cache.md) | Upstash Redis for rate limiting and cache | Accepted, narrowed by 0006 |
-| [0006](ADR/0006-no-stored-google-content.md) | No stored Google Maps content | Accepted |
-| [0007](ADR/0007-free-app-for-v1.md) | Version 1 is free, without ads or purchases | Accepted |
+| [0004](ADR/0004-google-maps-platform-for-v1.md) | Google Maps Platform for v1 | Superseded by 0008 and 0009 |
+| [0005](ADR/0005-upstash-for-rate-limiting-and-cache.md) | Upstash Redis for rate limiting and cache | Accepted, caching changed by 0008 |
+| [0006](ADR/0006-no-stored-google-content.md) | No stored Google Maps content | Superseded by 0008 |
+| [0007](ADR/0007-free-app-for-v1.md) | Version 1 is free, without ads or purchases | Accepted, cost part replaced by 0008 |
+| [0008](ADR/0008-geoapify-for-places-and-routes.md) | Geoapify for places and routes | Accepted |
+| [0009](ADR/0009-map-and-navigation-through-links.md) | Map and navigation through Google Maps links | Accepted |
 
 Decisions that only affect the service are recorded in the backend repository under `docs/ADR/`.
 
