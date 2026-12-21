@@ -42,6 +42,7 @@ Start with the [documentation index](docs/README.md).
 - [Product requirements](docs/PRD.md)
 - [Architecture](docs/ARCHITECTURE.md)
 - [Design system](docs/DESIGN_SYSTEM.md)
+- [Brand guide](docs/BRAND.md) with the logo
 - [Roadmap](docs/ROADMAP.md)
 - [Mobile app](docs/MOBILE.md)
 - [Changelog](CHANGELOG.md)

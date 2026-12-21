@@ -17,6 +17,7 @@ Directory ownership in this repository:
 | Path | Content |
 | --- | --- |
 | `docs/` | System-level documentation; index in [docs/README.md](docs/README.md) |
+| `brand/` | Logo, icons and share image. Rules in [docs/BRAND.md](docs/BRAND.md) |
 | `docs/ADR/` | Architecture decision records, append-only |
 | `docs/source/` | Original design inputs, byte for byte. Never edit them |
 | `scripts/` | Bootstrap and submodule helper scripts |
@@ -180,6 +181,8 @@ Read [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md) before UI work. Keep semanti
 ### Brand Book: strictly opt-in
 
 A Brand Book is disabled by default. Create, redesign or update `docs/BRAND_BOOK.md`, a PDF, placeholder or asset pack **only** when the maintainer explicitly asks for a Brand Book. A request for a logo, palette, UI work, README or design-system change does not authorize one. If one exists, consult it, report discrepancies, and do not edit it without authorization. This rule overrides documentation synchronization for the Brand Book.
+
+The short guide [docs/BRAND.md](docs/BRAND.md) and the files in `brand/` were requested by the maintainer on 2026-12-21. They are not a Brand Book. Use them as they are, and change the logo only on request.
 
 ## 10. API and database rules
 
