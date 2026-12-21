@@ -1,6 +1,6 @@
 # 0006: No stored Google Maps content
 
-**Status:** Accepted, implemented in the backend. Answers OQ-003. Narrows [ADR 0005](0005-upstash-for-rate-limiting-and-cache.md) and the offline scope of the first plan.
+**Status:** Superseded by [ADR 0008](0008-geoapify-for-places-and-routes.md) on 2026-12-21: Serisara no longer uses Google Maps content. Answered OQ-003. Narrowed [ADR 0005](0005-upstash-for-rate-limiting-and-cache.md) and the offline scope of the first plan.
 
 ## Context
 

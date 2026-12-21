@@ -6,9 +6,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Not
 
 ### Changed
 
+- Places and routes come from Geoapify and OpenStreetMap instead of Google, without a payment card or a possible bill ([ADR 0008](docs/ADR/0008-geoapify-for-places-and-routes.md)). Pinned: backend `cefaa1a`, app `594cf05`.
+- The map, live traffic and navigation open in Google Maps or Waze through links with coordinates ([ADR 0009](docs/ADR/0009-map-and-navigation-through-links.md)).
+- Search finds our own places by their English, Sinhala and Tamil names. Saved trips can be read and changed without a connection.
 - Version 1 is free, without advertisements, purchases or subscriptions ([ADR 0007](docs/ADR/0007-free-app-for-v1.md)).
 - Mobile app: all planned phases are implemented. The documents list what is missing before a launch and what the app does not offer yet.
 - Offline means our own places, guides and photos, and the stops of saved trips. Routes need a connection.
+
+### Removed
+
+- Google Maps Platform, the map in the app, live traffic, alternative routes and the travel-time matrix.
 
 ### Fixed
 

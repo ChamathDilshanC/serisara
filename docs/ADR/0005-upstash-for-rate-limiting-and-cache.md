@@ -1,6 +1,6 @@
 # 0005: Upstash Redis for rate limiting and cache
 
-**Status:** Accepted. Caching paid calls, one of its reasons, was given up in [ADR 0006](0006-no-stored-google-content.md). Redis now holds rate limits, idempotency records and nearby curated places.
+**Status:** Accepted. Caching provider calls, one of its reasons, was given up in [ADR 0006](0006-no-stored-google-content.md) and is back since [ADR 0008](0008-geoapify-for-places-and-routes.md). Redis holds rate limits, the daily credit budget, idempotency records, and caches of nearby curated places and provider answers.
 
 ## Context
 

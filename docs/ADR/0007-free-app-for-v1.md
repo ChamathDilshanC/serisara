@@ -1,6 +1,6 @@
 # 0007: Version 1 is free
 
-**Status:** Accepted on 2026-12-17 by the maintainer. Answers OQ-001.
+**Status:** Accepted on 2026-12-17 by the maintainer. Answers OQ-001. What it says about the cost of Google Maps was replaced by [ADR 0008](0008-geoapify-for-places-and-routes.md).
 
 ## Context
 

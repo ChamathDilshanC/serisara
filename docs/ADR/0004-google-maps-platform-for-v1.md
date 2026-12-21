@@ -1,6 +1,6 @@
 # 0004: Google Maps Platform for v1
 
-**Status:** Accepted. The caching question below was answered by [ADR 0006](0006-no-stored-google-content.md).
+**Status:** Superseded by [ADR 0008](0008-geoapify-for-places-and-routes.md) and [ADR 0009](0009-map-and-navigation-through-links.md) on 2026-12-21. The caching question below was answered by [ADR 0006](0006-no-stored-google-content.md).
 
 ## Context
 
