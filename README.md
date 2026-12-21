@@ -8,13 +8,13 @@ This is the main repository. It pins a tested commit of each service as a Git su
 | --- | --- | --- | --- |
 | `serisara` | `.` | System docs, decisions, shared scripts | Active |
 | [`serisara-backend`](https://github.com/ChamathDilshanC/serisara-backend) | `apps/backend` | FastAPI service, Supabase database | Version 1 API implemented, deployed for testing |
-| [`serisara-mobile`](https://github.com/ChamathDilshanC/serisara-mobile) | `apps/mobile` | Expo (React Native) app | Version 1 screens implemented, no native or store build yet |
+| [`serisara-mobile`](https://github.com/ChamathDilshanC/serisara-mobile) | `apps/mobile` | Expo (React Native) app | Version 1 screens implemented, development builds only, no store build yet |
 
 ## What it does
 
-Serisara plans trips of 2 to 10 stops across Sri Lanka, shows the route with an estimated arrival time for each stop, and suggests hidden places near you. Google Maps or Waze opens for the map, live traffic and navigation. The backend makes every call to the map provider, so its key and the daily limit stay under server control. See [the PRD](docs/PRD.md) for scope and the status of each requirement.
+Serisara plans trips of 2 to 10 stops across Sri Lanka, shows the route with an estimated arrival time for each stop, and suggests hidden places near you. It shows what lies around any town, and the weather there and at each stop. Google Maps or Waze opens for the map, live traffic and navigation. The backend makes every call to the map provider, so its key and the daily limit stay under server control. See [the PRD](docs/PRD.md) for scope and the status of each requirement.
 
-**Stack:** FastAPI on Python 3.12, Supabase Postgres with PostGIS, Upstash Redis, Geoapify with OpenStreetMap data, Vercel. The app uses Expo and NativeWind.
+**Stack:** FastAPI on Python 3.12, Supabase Postgres with PostGIS, Upstash Redis, Geoapify with OpenStreetMap data, weather from MET Norway, Vercel. The app uses Expo and NativeWind.
 
 ## Get the code
 

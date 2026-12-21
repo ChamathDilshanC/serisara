@@ -1,6 +1,6 @@
 # Mobile app
 
-**Implemented**, but not yet built for Android or iOS. The app lives in [`serisara-mobile`](https://github.com/ChamathDilshanC/serisara-mobile), mounted at `apps/mobile`. Its README has the status of each phase. This page holds what matters across repositories; the app's own documents hold the rest.
+**Implemented**. An older development build ran on an iPhone. The next one has to be made, because the weather icons need a native library. The app lives in [`serisara-mobile`](https://github.com/ChamathDilshanC/serisara-mobile), mounted at `apps/mobile`. Its README has the status of each phase. This page holds what matters across repositories; the app's own documents hold the rest.
 
 | Topic | Where |
 | --- | --- |
@@ -25,17 +25,19 @@ The app must also:
 - Send an `Idempotency-Key` when creating trips, so the offline outbox can retry safely.
 - Show "Powered by Geoapify" and "© OpenStreetMap contributors" as links wherever places or routes of the provider appear ([ADR 0008](ADR/0008-geoapify-for-places-and-routes.md)).
 - Show our own places above those of the provider.
+- Show "MET Norway" and "CC BY 4.0" as links, and the word "adapted", wherever weather appears ([ADR 0010](ADR/0010-weather-from-met-norway.md)).
+- Work without the weather if the API has none.
 - Open Google Maps and Waze with coordinates only ([ADR 0009](ADR/0009-map-and-navigation-through-links.md)).
 
 ## Not in the app yet
 
-The API offers these, the app does not use them: hidden places along a route, writing reviews, step instructions, and a departure time other than now. Users cannot send tips either.
+The API offers these, the app does not use them: hidden places along a route, writing reviews, and step instructions. Users cannot send tips either.
 
-The API refuses guests for search, routes and guide packs, so the app asks them to sign in there.
+The API refuses guests for search, routes and guide packs, so the app asks them to sign in there. In Explore, guests see our own places only.
 
 ## Offline behaviour
 
-Offline means our own places, guides and photos, and the stops of saved trips. It does not mean a map or routes: a route needs a connection, because its arrival times count from now. Edits go to an outbox and sync on reconnect.
+Offline means our own places, guides and photos, the stops of saved trips, and the last answer of Explore. It does not mean a map or routes: a route needs a connection, because it is calculated on the server. Edits go to an outbox and sync on reconnect.
 
 ## Keys in the app
 
