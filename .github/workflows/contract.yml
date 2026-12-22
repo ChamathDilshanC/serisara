@@ -1,5 +1,6 @@
 # Checks that the pinned commits are merged, that the backend publishes a valid API contract,
-# and that the mobile app's generated types match it.
+# that the mobile app's generated types match it, and that the website's copy of the legal
+# texts matches the backend.
 name: Contract
 
 on:
@@ -93,6 +94,8 @@ jobs:
         run: |
           npx --yes openapi-typescript@7.13.0 "$RUNNER_TEMP/openapi.json" -o src/lib/api/schema.d.ts
           git diff --exit-code -- src/lib/api/schema.d.ts
+      - name: Compare the website's legal texts with the backend
+        run: node apps/web/scripts/sync-legal.mjs --check apps/backend
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: openapi

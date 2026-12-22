@@ -24,6 +24,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Not
 
 ### Added
 
+- The product website `serisara-web` in `apps/web`: the app's features and screens, questions and answers, and the legal texts of the backend in three languages ([ADR 0012](docs/ADR/0012-product-website.md)). The contract workflow checks that its copy of the legal texts matches the backend.
+- The backend serves a page at `/` that explains the service with its live status. Its interactive API documentation is closed in production unless `API_DOCS` opens it. Pinned: backend `0a35686`.
+- The app uses the new logo, icons and heading font. Pinned: app `4c4fd3e`.
 - Logo, app icons, favicons and share image in `brand/`, with a short [brand guide](docs/BRAND.md).
 - The first 32 places of our own across Sri Lanka, with names in English, Sinhala and Tamil, aliases and descriptions. Their Tamil names need a review, and they have no photos yet. Pinned: backend `f11bd95`.
 - Explore: places around the user or a town, our own first, then those of Geoapify ([ADR 0011](docs/ADR/0011-explore-nearby.md)). First pinned with backend `f0115b6` and app `2567140`.

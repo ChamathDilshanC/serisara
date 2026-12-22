@@ -9,6 +9,7 @@ This is the main repository. It pins a tested commit of each service as a Git su
 | `serisara` | `.` | System docs, decisions, shared scripts | Active |
 | [`serisara-backend`](https://github.com/ChamathDilshanC/serisara-backend) | `apps/backend` | FastAPI service, Supabase database | Version 1 API implemented, deployed for testing |
 | [`serisara-mobile`](https://github.com/ChamathDilshanC/serisara-mobile) | `apps/mobile` | Expo (React Native) app | Version 1 screens implemented, development builds only, no store build yet |
+| [`serisara-web`](https://github.com/ChamathDilshanC/serisara-web) | `apps/web` | Next.js product website | Implemented; hosting on Vercel is set up by the owner |
 
 ## What it does
 
@@ -33,7 +34,7 @@ bash scripts/bootstrap.sh
 
 The script fetches missing submodules, installs the Python and Node packages, creates each `.env` from its example, and starts Supabase and Redis in Docker. You can run it again at any time; it keeps your `.env` and your checked-out branches. On Windows, run it in Git Bash.
 
-Run, test and deploy instructions are in the [backend README](https://github.com/ChamathDilshanC/serisara-backend#readme) and the [mobile README](https://github.com/ChamathDilshanC/serisara-mobile#readme).
+Run, test and deploy instructions are in the [backend README](https://github.com/ChamathDilshanC/serisara-backend#readme), the [mobile README](https://github.com/ChamathDilshanC/serisara-mobile#readme) and the [website README](https://github.com/ChamathDilshanC/serisara-web#readme).
 
 ## Documentation
 
