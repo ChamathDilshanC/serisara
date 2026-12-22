@@ -1,6 +1,6 @@
 # Serisara documentation
 
-System-level documentation for product, architecture and engineering decisions. Service details live with the service, in `serisara-backend`.
+System-level documentation for product, architecture and engineering decisions. Service details live with each service, in `serisara-backend`, `serisara-mobile` and `serisara-web`.
 
 ## Reading order
 
@@ -8,7 +8,7 @@ System-level documentation for product, architecture and engineering decisions. 
 2. [Root README](../README.md): overview and setup
 3. [PRD](PRD.md): what we are building and the status of each requirement
 4. [Architecture](ARCHITECTURE.md): how the parts fit together
-5. [Design system](DESIGN_SYSTEM.md): shared principles and interface conventions for the API
+5. [Design system](DESIGN_SYSTEM.md): shared principles and interface conventions for the API, and the [brand guide](BRAND.md): logo, colours and type
 6. [Roadmap](ROADMAP.md): phases
 7. [Mobile](MOBILE.md): the app and its contract with the backend
 8. [Contributing](../CONTRIBUTING.md), [contributors](../CONTRIBUTORS.md), [changelog](../CHANGELOG.md)
@@ -38,6 +38,7 @@ System-level documentation for product, architecture and engineering decisions. 
 | [0009](ADR/0009-map-and-navigation-through-links.md) | Map and navigation through Google Maps links | Accepted |
 | [0010](ADR/0010-weather-from-met-norway.md) | Weather from MET Norway | Accepted |
 | [0011](ADR/0011-explore-nearby.md) | Explore nearby, our own places first | Accepted |
+| [0012](ADR/0012-product-website.md) | A product website in its own repository | Accepted |
 
 Decisions that only affect the service are recorded in the backend repository under `docs/ADR/`.
 
@@ -48,6 +49,10 @@ In `apps/backend` after `git submodule update --init`, or on [GitHub](https://gi
 ## Mobile documents
 
 In `apps/mobile` after `git submodule update --init`, or on [GitHub](https://github.com/ChamathDilshanC/serisara-mobile/tree/main/docs): architecture, design system, testing strategy, coding standards and quality gates.
+
+## Website documents
+
+In `apps/web` after `git submodule update --init`, or on [GitHub](https://github.com/ChamathDilshanC/serisara-web): README with the Vercel setup, quality gates and agent rules.
 
 ## Design inputs
 

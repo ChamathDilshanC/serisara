@@ -20,6 +20,7 @@ git config --local user.email "<an email linked to your GitHub account>"
 | API, database, backend docs | `serisara-backend`, then a pointer bump here |
 | Product, system architecture, ADRs, shared scripts | `serisara` |
 | App and its docs | `serisara-mobile`, then a pointer bump here |
+| Product website | `serisara-web`, then a pointer bump here |
 
 ## Workflow
 
@@ -39,16 +40,16 @@ Never push to `main`, force-push, rewrite history, or delete a task branch, loca
 After a pull request in a submodule is merged:
 
 ```bash
-bash scripts/bump.sh <backend|mobile> <topic>
+bash scripts/bump.sh <backend|mobile|web> <topic>
 ```
 
 It creates `chore/bump-<name>-<topic>`, commits the newest merged commit and prints what changed. It pushes nothing; continue with step 7.
 
 ## Contract check in CI
 
-The [Contract workflow](.github/workflows/contract.yml) checks out the pinned submodules, confirms that their commits are merged, exports and validates the backend's OpenAPI document, and fails if the mobile app's generated types do not match it. The submodules are private, so the workflow needs a secret:
+The [Contract workflow](.github/workflows/contract.yml) checks out the pinned submodules, confirms that their commits are merged, exports and validates the backend's OpenAPI document, and fails if the mobile app's generated types or the website's copy of the legal texts do not match the backend. The submodules are private, so the workflow needs a secret:
 
-1. On GitHub, open Settings, Developer settings, Fine-grained tokens, and create a token with access to **only** `serisara`, `serisara-backend` and `serisara-mobile`, and the single permission **Contents: Read-only**.
+1. On GitHub, open Settings, Developer settings, Fine-grained tokens, and create a token with access to **only** `serisara`, `serisara-backend`, `serisara-mobile` and `serisara-web`, and the single permission **Contents: Read-only**.
 2. In the `serisara` repository, open Settings, Secrets and variables, Actions, and add it as `SUBMODULES_TOKEN`.
 3. Note the expiry date. An expired token makes the job fail.
 

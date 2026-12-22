@@ -6,13 +6,14 @@
 # Usage: bash scripts/bootstrap.sh
 # Author: ChamathDilshanC
 # Created: 2026-12-17
-# Last Modified: 2026-12-17
+# Last Modified: 2026-12-22
 
 set -euo pipefail
 
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 readonly BACKEND="apps/backend"
 readonly MOBILE="apps/mobile"
+readonly WEB="apps/web"
 
 step() { printf '\n==> %s\n' "$1"; }
 fail() { printf 'Error: %s\n' "$1" >&2; exit 1; }
@@ -24,7 +25,7 @@ done
 docker info >/dev/null 2>&1 || fail "Docker is not running."
 
 step "Fetching submodules"
-for module in "$BACKEND" "$MOBILE"; do
+for module in "$BACKEND" "$MOBILE" "$WEB"; do
   if [[ -e "$module/.git" ]]; then
     # An update would move a checked-out branch to the pinned commit.
     echo "$module is already there and stays on $(git -C "$module" rev-parse --abbrev-ref HEAD)."
@@ -49,6 +50,9 @@ if [[ -e "$MOBILE/package.json" ]]; then
   (cd "$MOBILE" && npm ci --no-fund --no-audit && create_env)
 fi
 
+step "Preparing the website"
+(cd "$WEB" && npm ci --no-fund --no-audit)
+
 cd "$BACKEND"
 
 step "Installing Python packages"
@@ -68,3 +72,4 @@ docker compose up --detach --wait
 step "Done"
 echo "Start the API with: cd $BACKEND && uv run uvicorn app.main:app --reload"
 echo "Start the app with: cd $MOBILE && npm start"
+echo "Start the website with: cd $WEB && npm run dev"

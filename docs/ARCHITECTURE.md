@@ -7,6 +7,7 @@ How the parts of Serisara fit together. Service internals are documented in `ser
 | Main repository, governance, documentation | Implemented |
 | Backend service and database schema | Implemented, tested locally |
 | Hosted environment (Vercel, Supabase, Upstash) | One, used for testing. **Verified** on 2026-12-21: migrations applied, readiness check passes. No production environment yet |
+| Website | Implemented, tested in CI and in a local production build. Hosting on Vercel not set up yet |
 | Mobile app | Implemented, tested in mock mode and in a browser against the local backend. An older development build ran on an iPhone; none for Android yet |
 
 ## System context
@@ -58,6 +59,7 @@ flowchart LR
 serisara/                  main repository
   apps/backend/            submodule: serisara-backend
   apps/mobile/             submodule: serisara-mobile
+  apps/web/                submodule: serisara-web
   docs/                    this documentation, ADRs, original inputs
   scripts/                 documentation check, bootstrap and bump helpers
   .github/workflows/       document, secret and API contract checks
@@ -76,6 +78,7 @@ The reasons are in [ADR 0001](ADR/0001-multi-repo-with-submodules.md).
 | Map, navigation | Links to Google Maps and Waze | [ADR 0009](ADR/0009-map-and-navigation-through-links.md) |
 | Limits and cache | Upstash Redis | [ADR 0005](ADR/0005-upstash-for-rate-limiting-and-cache.md) |
 | App | Expo, NativeWind | See [MOBILE.md](MOBILE.md) |
+| Website | Next.js, Tailwind CSS, prerendered | [ADR 0012](ADR/0012-product-website.md) |
 
 ## Backend layers
 

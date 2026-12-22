@@ -1,6 +1,6 @@
 # AGENTS.md: Serisara engineering governance
 
-Canonical operating manual for every person and coding agent working on Serisara. It persists the project's governance policy (version 3.2) in project-specific form. [CLAUDE.md](CLAUDE.md) imports this file. The backend and the mobile app add their own rules in `apps/backend/AGENTS.md` and `apps/mobile/AGENTS.md`; they never weaken the rules here.
+Canonical operating manual for every person and coding agent working on Serisara. It persists the project's governance policy (version 3.2) in project-specific form. [CLAUDE.md](CLAUDE.md) imports this file. The backend, the mobile app and the website add their own rules in `apps/backend/AGENTS.md`, `apps/mobile/AGENTS.md` and `apps/web/AGENTS.md`; they never weaken the rules here.
 
 ## 1. Purpose and repositories
 
@@ -11,6 +11,7 @@ Serisara is a Sri Lankan travel guide and multi-stop route planner: estimated ar
 | `serisara` (main) | `.` | System docs, ADRs, shared scripts, submodule pointers | Active |
 | `serisara-backend` | `apps/backend` (Git submodule) | FastAPI service, Supabase migrations and seed | Active |
 | `serisara-mobile` | `apps/mobile` (Git submodule) | Expo app | Active |
+| `serisara-web` | `apps/web` (Git submodule) | Next.js product website | Active |
 
 Directory ownership in this repository:
 
@@ -89,7 +90,7 @@ Keep related changes together and unrelated changes in separate branches and pul
 
 Every task that modifies tracked files gets its own branch, in each affected repository.
 
-- Name: `<type>/<kebab-case-description>`, for example `feat/routing-service`. Submodule bumps use `chore/bump-<backend|mobile>-<topic>`.
+- Name: `<type>/<kebab-case-description>`, for example `feat/routing-service`. Submodule bumps use `chore/bump-<backend|mobile|web>-<topic>`.
 - Never implement on, commit to or push directly to `main`. The only exception was the single `chore: initialize repository` commit that created each repository's `main`.
 - Never reuse a merged branch for another task. Continue an existing branch only while its pull request is open.
 
@@ -204,7 +205,7 @@ python scripts/check_docs.py    # relative links and anchors in Markdown files
 shellcheck scripts/*.sh         # shell scripts
 ```
 
-`.github/workflows/contract.yml` runs both, scans the history with Gitleaks, validates the OpenAPI document of the pinned backend and compares the mobile app's generated types with it. The last job needs the secret `SUBMODULES_TOKEN`; while it is missing, the job is skipped and must be reported as **not run**. See [CONTRIBUTING.md](CONTRIBUTING.md#contract-check-in-ci).
+`.github/workflows/contract.yml` runs both, scans the history with Gitleaks, validates the OpenAPI document of the pinned backend, compares the mobile app's generated types with it, and compares the website's copy of the legal texts with the backend. The last job needs the secret `SUBMODULES_TOKEN`; while it is missing, the job is skipped and must be reported as **not run**. See [CONTRIBUTING.md](CONTRIBUTING.md#contract-check-in-ci).
 
 Performance claims need measurements. Quality scores and certifications are never claimed without running the tool.
 

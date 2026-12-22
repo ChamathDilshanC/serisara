@@ -3,10 +3,10 @@
 # File: bump.sh
 # Description: Moves a submodule to its newest merged commit on a new branch and commits the
 #   pointer. Pushes nothing. Does nothing if the pointer is already current.
-# Usage: bash scripts/bump.sh <backend|mobile> <topic>    creates chore/bump-<name>-<topic>
+# Usage: bash scripts/bump.sh <backend|mobile|web> <topic>    creates chore/bump-<name>-<topic>
 # Author: ChamathDilshanC
 # Created: 2026-12-17
-# Last Modified: 2026-12-17
+# Last Modified: 2026-12-22
 
 set -euo pipefail
 
@@ -16,8 +16,8 @@ fail() { printf 'Error: %s\n' "$1" >&2; exit 1; }
 
 name="${1:-}"
 topic="${2:-}"
-[[ "$name" =~ ^(backend|mobile)$ && "$topic" =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]] ||
-  fail "Usage: bash scripts/bump.sh <backend|mobile> <kebab-case-topic>"
+[[ "$name" =~ ^(backend|mobile|web)$ && "$topic" =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]] ||
+  fail "Usage: bash scripts/bump.sh <backend|mobile|web> <kebab-case-topic>"
 readonly MODULE="apps/$name"
 branch="chore/bump-$name-$topic"
 
