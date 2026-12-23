@@ -1,6 +1,6 @@
 # 0012: A product website in its own repository
 
-**Status:** Accepted. Implemented in `serisara-web`, pinned as `apps/web`. Hosting on Vercel is set up by the owner.
+**Status:** Accepted. Implemented in `serisara-web`, pinned as `apps/web`. Hosting on Vercel is set up by the owner. The UI library is replaced by MUI in [ADR 0013](0013-material-3.md).
 
 ## Context
 

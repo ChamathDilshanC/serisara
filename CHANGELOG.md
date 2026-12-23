@@ -6,6 +6,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Not
 
 ### Changed
 
+- Material 3 look in the app and on the website, chosen on 2026-12-23 in place of the frosted glass: colour roles made from the brand blue, flat tonal surfaces, pill buttons, and Plus Jakarta Sans for titles with Inter for text. The website uses MUI instead of Tailwind CSS and shadcn/ui, the app React Native Paper ([ADR 0013](docs/ADR/0013-material-3.md)). The logo is unchanged. Pinned: app `7cfef0d`, website `723edc5`.
 - Redesign of the app and the website, approved on 2026-12-22: light skies, frosted glass, weather skies, an intro on first launch and a code entered in boxes. Montserrat for titles and Inter for text replace Company, with Noto Sans Sinhala and Noto Sans Tamil for those languages. The wordmark of the logo and the social image are redrawn in Montserrat; the mark is unchanged. See [docs/BRAND.md](docs/BRAND.md). Pinned: app `4ead855`, website `b7b4ee7`.
 - Places and routes come from Geoapify and OpenStreetMap instead of Google, without a payment card or a possible bill ([ADR 0008](docs/ADR/0008-geoapify-for-places-and-routes.md)). Pinned: backend `cefaa1a`, app `594cf05`.
 - The map, live traffic and navigation open in Google Maps or Waze through links with coordinates ([ADR 0009](docs/ADR/0009-map-and-navigation-through-links.md)).

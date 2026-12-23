@@ -38,7 +38,8 @@ System-level documentation for product, architecture and engineering decisions. 
 | [0009](ADR/0009-map-and-navigation-through-links.md) | Map and navigation through Google Maps links | Accepted |
 | [0010](ADR/0010-weather-from-met-norway.md) | Weather from MET Norway | Accepted |
 | [0011](ADR/0011-explore-nearby.md) | Explore nearby, our own places first | Accepted |
-| [0012](ADR/0012-product-website.md) | A product website in its own repository | Accepted |
+| [0012](ADR/0012-product-website.md) | A product website in its own repository | Accepted, UI library replaced by 0013 |
+| [0013](ADR/0013-material-3.md) | Material 3 with MUI on the website and React Native Paper in the app | Accepted |
 
 Decisions that only affect the service are recorded in the backend repository under `docs/ADR/`.
 
