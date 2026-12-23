@@ -131,7 +131,8 @@ sequenceDiagram
 - **Search:** our own places come first, matched by name in Postgres. Suggestions of Geoapify follow, cached for 7 days.
 - **Explore:** places within 5 to 50 km of a point. Our own come from Postgres, others from Geoapify for signed-in users only, cached for 30 days. If Geoapify fails or the credits are used up, the answer still has our own ([ADR 0011](ADR/0011-explore-nearby.md)).
 - **Weather:** one forecast for each area of about 5 km, from Redis or MET Norway. It is asked for again after 3 hours ([ADR 0010](ADR/0010-weather-from-met-norway.md)).
-- **Discover:** PostGIS functions answer "near a point" and "along a line" from our own published places. No provider cost.
+- **Discover:** PostGIS functions answer "near a point" and "along a line" from our own published places, each with its first photo and that photo's credit. No provider cost.
+- **Photos of places:** a one-off script copies freely licensed photos from Wikimedia Commons into the `place-photos` bucket, with a cache lifetime of a year, and records their author, licence and source. Nothing asks Wikimedia at run time ([ADR 0015](ADR/0015-place-photos-from-wikimedia-commons.md)).
 - **Offline bundle:** one response with a region's own places, tips and signed photo URLs, with an ETag based on the region version. Routes need a connection.
 - **Sign-up:** a database trigger creates the profile row.
 

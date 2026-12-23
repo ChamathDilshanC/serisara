@@ -44,6 +44,7 @@ Start with the [documentation index](docs/README.md).
 - [Architecture](docs/ARCHITECTURE.md)
 - [Design system](docs/DESIGN_SYSTEM.md)
 - [Brand guide](docs/BRAND.md) with the logo
+- [Brand Book](docs/BRAND_BOOK.md): logo, colour, type, photography, motion and voice
 - [Roadmap](docs/ROADMAP.md)
 - [Mobile app](docs/MOBILE.md)
 - [Changelog](CHANGELOG.md)

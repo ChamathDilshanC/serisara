@@ -23,7 +23,7 @@ The **Backend and database** column is **Implemented** and runs in one hosted en
 - Have native speakers review the Sinhala and Tamil texts, and the Tamil names of places. The review files are ready in `i18n-review/` of both repositories.
 - Set up sign-in in the hosted Supabase project: email templates with a 6-digit code, an SMTP service, the redirect URL and a Google client.
 - Before the keys of Sentry and PostHog are set, change the privacy policy, which says that both are switched off, and decide whether users are asked first.
-- Add photos and more places. The first 32 are published, famous temples included, but have no photos. The database stores the licence and source of a photo; the API and the app must show them before the first photo from Wikimedia Commons.
+- Add more places, and photos for the four places that have none: Ella Rock, Lipton's Seat, Nilaveli Beach and Yala (Palatupana entrance). The other 28 got 84 photos from Wikimedia Commons on 2026-12-23, shown with their author and licence ([ADR 0015](ADR/0015-place-photos-from-wikimedia-commons.md)). Check the first photo of each place; Bentota's may show a hotel.
 
 ## Later (Proposed)
 

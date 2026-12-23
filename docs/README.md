@@ -8,7 +8,7 @@ System-level documentation for product, architecture and engineering decisions. 
 2. [Root README](../README.md): overview and setup
 3. [PRD](PRD.md): what we are building and the status of each requirement
 4. [Architecture](ARCHITECTURE.md): how the parts fit together
-5. [Design system](DESIGN_SYSTEM.md): shared principles and interface conventions for the API, and the [brand guide](BRAND.md): logo, colours and type
+5. [Design system](DESIGN_SYSTEM.md): shared principles and interface conventions for the API, the [brand guide](BRAND.md): logo, colours and type, and the [Brand Book](BRAND_BOOK.md): the complete reference for logo, colour, type, photography, motion and voice
 6. [Roadmap](ROADMAP.md): phases
 7. [Mobile](MOBILE.md): the app and its contract with the backend
 8. [Contributing](../CONTRIBUTING.md), [contributors](../CONTRIBUTORS.md), [changelog](../CHANGELOG.md)
@@ -39,7 +39,9 @@ System-level documentation for product, architecture and engineering decisions. 
 | [0010](ADR/0010-weather-from-met-norway.md) | Weather from MET Norway | Accepted |
 | [0011](ADR/0011-explore-nearby.md) | Explore nearby, our own places first | Accepted |
 | [0012](ADR/0012-product-website.md) | A product website in its own repository | Accepted, UI library replaced by 0013 |
-| [0013](ADR/0013-material-3.md) | Material 3 with MUI on the website and React Native Paper in the app | Accepted |
+| [0013](ADR/0013-material-3.md) | Material 3 with MUI on the website and React Native Paper in the app | Accepted, colours replaced by 0014 |
+| [0014](ADR/0014-brand-palette.md) | The brand palette on white | Accepted |
+| [0015](ADR/0015-place-photos-from-wikimedia-commons.md) | Photos of places from Wikimedia Commons, stored by us | Accepted |
 
 Decisions that only affect the service are recorded in the backend repository under `docs/ADR/`.
 

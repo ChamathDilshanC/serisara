@@ -1,6 +1,6 @@
 # 0013: Material 3 with MUI on the website and React Native Paper in the app
 
-**Status:** Accepted on 2026-12-23. Implemented in `serisara-mobile` and `serisara-web`. Replaces the frosted glass and skies approved on 2026-12-22, and the UI library of [ADR 0012](0012-product-website.md).
+**Status:** Accepted on 2026-12-23. Implemented in `serisara-mobile` and `serisara-web`. Replaces the frosted glass and skies approved on 2026-12-22, and the UI library of [ADR 0012](0012-product-website.md). Its colour roles were replaced on the same day by [ADR 0014](0014-brand-palette.md).
 
 ## Context
 
