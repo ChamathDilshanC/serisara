@@ -6,6 +6,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Not
 
 ### Changed
 
+- The brand palette on white, chosen on 2026-12-23: deep blue `#1B4EF5`, blue `#3874FF`, sky `#5996FF` and blossom `#F4CEFF`, with buttons in `#1D6FF4`, because the `#2373F4` asked for gives white text only 4.35:1 ([ADR 0014](docs/ADR/0014-brand-palette.md)). Smaller text in the app. Popular places are morphing cards in a row that moves by itself, and the main action of Trips and the trip planner sits at the bottom. The website uses the same colours and new pictures of the app. Pinned: app `6fe41cc`, website `163b336`.
+
 - Material 3 look in the app and on the website, chosen on 2026-12-23 in place of the frosted glass: colour roles made from the brand blue, flat tonal surfaces, pill buttons, and Plus Jakarta Sans for titles with Inter for text. The website uses MUI instead of Tailwind CSS and shadcn/ui, the app React Native Paper ([ADR 0013](docs/ADR/0013-material-3.md)). The logo is unchanged. Pinned: app `7cfef0d`, website `723edc5`.
 - Redesign of the app and the website, approved on 2026-12-22: light skies, frosted glass, weather skies, an intro on first launch and a code entered in boxes. Montserrat for titles and Inter for text replace Company, with Noto Sans Sinhala and Noto Sans Tamil for those languages. The wordmark of the logo and the social image are redrawn in Montserrat; the mark is unchanged. See [docs/BRAND.md](docs/BRAND.md). Pinned: app `4ead855`, website `b7b4ee7`.
 - Places and routes come from Geoapify and OpenStreetMap instead of Google, without a payment card or a possible bill ([ADR 0008](docs/ADR/0008-geoapify-for-places-and-routes.md)). Pinned: backend `cefaa1a`, app `594cf05`.
@@ -26,6 +28,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Not
 
 ### Added
 
+- The [Brand Book](docs/BRAND_BOOK.md), requested by the maintainer on 2026-12-23, with a picture of the palette in `brand/palette.svg`.
+- Photos of the curated places from Wikimedia Commons, stored by us and shown with their author and licence ([ADR 0015](docs/ADR/0015-place-photos-from-wikimedia-commons.md)). The import ran on the hosted database on 2026-12-23 with the maintainer's authorization: 84 photos for 28 of 32 places. Pinned: backend `0d75d82`.
 - The product website `serisara-web` in `apps/web`: the app's features and screens, questions and answers, and the legal texts of the backend in three languages ([ADR 0012](docs/ADR/0012-product-website.md)). The contract workflow checks that its copy of the legal texts matches the backend.
 - The backend serves a page at `/` that explains the service with its live status. Its interactive API documentation is closed in production unless `API_DOCS` opens it. Pinned: backend `0a35686`.
 - The app uses the new logo, icons and heading font. Pinned: app `4c4fd3e`.

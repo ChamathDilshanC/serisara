@@ -9,7 +9,7 @@ The app's visual design, its tokens, components, states and accessibility rules 
 3. **Readable in three languages.** Layouts allow for longer Sinhala and Tamil text and taller line heights.
 4. **Colour is never the only signal.** Text or an icon always says the same.
 
-Both follow Material 3 with the same colour roles and fonts ([ADR 0013](ADR/0013-material-3.md)): MUI on the website, React Native Paper in the app. The logo, the colour roles and the fonts are in the short [brand guide](BRAND.md). There is no Brand Book. Creating one needs an explicit request ([AGENTS.md](../AGENTS.md#brand-book-strictly-opt-in)).
+Both follow Material 3 with the same colour roles and fonts ([ADR 0013](ADR/0013-material-3.md)): MUI on the website, React Native Paper in the app. The logo, the colour roles and the fonts are in the short [brand guide](BRAND.md). The [Brand Book](BRAND_BOOK.md), requested by the maintainer on 2026-12-23, is the complete reference; it changes only on an explicit request ([AGENTS.md](../AGENTS.md#brand-book-strictly-opt-in)).
 
 ## API interface conventions
 

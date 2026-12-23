@@ -185,6 +185,8 @@ A Brand Book is disabled by default. Create, redesign or update `docs/BRAND_BOOK
 
 The short guide [docs/BRAND.md](docs/BRAND.md) and the files in `brand/` were requested by the maintainer on 2026-12-21. They are not a Brand Book. Use them as they are, and change the logo only on request.
 
+The maintainer explicitly asked for a Brand Book on 2026-12-23: [docs/BRAND_BOOK.md](docs/BRAND_BOOK.md), with `brand/palette.svg`. Consult it for UI work and report where the code departs from it; edit it only on a new explicit request.
+
 ## 10. API and database rules
 
 - APIs: clear resource names, correct methods and status codes, typed validation, consistent errors, pagination, rate limits, request size limits, closed CORS. OpenAPI is the contract. Never break it silently: breaking changes go to a new version with migration notes.

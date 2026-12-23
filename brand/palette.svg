@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420" role="img" aria-labelledby="title desc">
+  <title id="title">Serisara colour palette</title>
+  <desc id="desc">The four brand colours, deep blue #1B4EF5, blue #3874FF, sky #5996FF and blossom #F4CEFF, then the button blue #1D6FF4, ink #171B26, secondary text #454B5B, stop red #E5383B and white.</desc>
+  <rect width="960" height="420" fill="#FFFFFF"/>
+  <g font-family="Inter, 'Segoe UI', Arial, sans-serif">
+    <rect x="12" y="12" width="216" height="160" rx="16" fill="#1B4EF5"/>
+    <rect x="252" y="12" width="216" height="160" rx="16" fill="#3874FF"/>
+    <rect x="492" y="12" width="216" height="160" rx="16" fill="#5996FF"/>
+    <rect x="732" y="12" width="216" height="160" rx="16" fill="#F4CEFF"/>
+    <text x="28" y="152" fill="#FFFFFF" font-size="24" font-weight="700">Aa 6.1</text>
+    <text x="268" y="152" fill="#FFFFFF" font-size="24" font-weight="700">Aa 4.1 large</text>
+    <text x="508" y="152" fill="#171B26" font-size="24" font-weight="700">Decoration</text>
+    <text x="748" y="152" fill="#4A1460" font-size="24" font-weight="700">Aa 9.7</text>
+    <g fill="#171B26" font-size="16" font-weight="600">
+      <text x="12" y="200">Deep blue</text>
+      <text x="252" y="200">Blue</text>
+      <text x="492" y="200">Sky</text>
+      <text x="732" y="200">Blossom</text>
+    </g>
+    <g fill="#454B5B" font-size="14">
+      <text x="12" y="222">#1B4EF5</text>
+      <text x="252" y="222">#3874FF</text>
+      <text x="492" y="222">#5996FF</text>
+      <text x="732" y="222">#F4CEFF</text>
+    </g>
+    <rect x="12" y="262" width="216" height="52" rx="26" fill="#1D6FF4"/>
+    <text x="120" y="294" fill="#FFFFFF" font-size="16" font-weight="600" text-anchor="middle">Plan a trip</text>
+    <circle cx="278" cy="288" r="26" fill="#171B26"/>
+    <circle cx="398" cy="288" r="26" fill="#454B5B"/>
+    <circle cx="518" cy="288" r="26" fill="#E5383B"/>
+    <circle cx="638" cy="288" r="25" fill="#FFFFFF" stroke="#C9D0E0" stroke-width="2"/>
+    <g fill="#171B26" font-size="16" font-weight="600">
+      <text x="12" y="350">Button</text>
+      <text x="252" y="350">Ink</text>
+      <text x="372" y="350">Muted</text>
+      <text x="492" y="350">Stop red</text>
+      <text x="612" y="350">Surface</text>
+    </g>
+    <g fill="#454B5B" font-size="14">
+      <text x="12" y="372">#1D6FF4 · white text 4.5</text>
+      <text x="252" y="372">#171B26</text>
+      <text x="372" y="372">#454B5B</text>
+      <text x="492" y="372">#E5383B</text>
+      <text x="612" y="372">#FFFFFF</text>
+    </g>
+  </g>
+</svg>

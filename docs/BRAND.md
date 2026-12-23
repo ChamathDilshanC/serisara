@@ -1,6 +1,6 @@
 # Brand guide
 
-A short guide to the Serisara logo, colours and type. The maintainer chose the logo on 2026-12-21, and on 2026-12-23 the Material 3 look with Plus Jakarta Sans and Inter. The files are in [brand/](../brand).
+A short guide to the Serisara logo, colours and type. The maintainer chose the logo on 2026-12-21, and on 2026-12-23 the Material 3 look with Plus Jakarta Sans and Inter and the brand palette. The complete reference is the [Brand Book](BRAND_BOOK.md). The files are in [brand/](../brand).
 
 ## The logo
 
@@ -23,25 +23,27 @@ The mark is an S drawn as a hill road with two hairpin bends. The red dot is the
 
 ## Colours
 
-Since 2026-12-23 the app and the website follow Material 3 ([ADR 0013](ADR/0013-material-3.md)). Their colour roles are made from the brand blue and have the same values in both: `scheme` in the app's `src/theme/tokens.js`, and `theme/scheme.ts` of the website, which also exposes them as CSS variables `--md-*`.
+Since 2026-12-23 the app and the website use the brand palette on white ([ADR 0014](ADR/0014-brand-palette.md)): deep blue `#1B4EF5`, blue `#3874FF`, sky `#5996FF` and blossom `#F4CEFF`, with buttons in `#1D6FF4`. The [Brand Book](BRAND_BOOK.md) explains every colour and its rules. The colour roles follow Material 3 ([ADR 0013](ADR/0013-material-3.md)) and have the same values in both: `scheme` in the app's `src/theme/tokens.js`, and `theme/scheme.ts` of the website, which also exposes them as CSS variables `--md-*`.
+
+![The palette](../brand/palette.svg)
 
 | Role | Value | Use |
 | --- | --- | --- |
-| Primary | `#1E5FBF` | The brand blue: filled buttons, links, selected states, focus rings |
-| Primary container, on primary container | `#D8E2FF`, `#004494` | Avatars, icon circles, tonal highlights |
-| Secondary container, on secondary container | `#DBE2F9`, `#3F4759` | Selected chips and the indicator of the navigation bar |
-| Tertiary, tertiary container | `#146C3B`, `#A1F5B7` | Success and ratings |
+| Primary | `#1D6FF4` | Filled buttons, links on white, selected fields. White on it 4.5 |
+| Primary container, on primary container | `#DDE7FF`, `#1B4EF5` | Avatars, icon circles; the deep blue is also blue text on tints |
+| Secondary container, on secondary container | `#F4CEFF`, `#4A1460` | Chosen chips and the indicator of the navigation bar |
+| Tertiary, tertiary container | `#146C3B`, `#A1F5B7` | Success |
 | Error, error container | `#BA1A1A`, `#FFDAD6` | Errors and deleting |
-| Surface | `#F9F9FF` | The background of the screens and pages |
-| Surface containers, lowest to highest | `#FFFFFF`, `#F3F3FA`, `#EEEDF4`, `#E8E7EF`, `#E2E2E9` | Cards, panels, fields, sheets, the navigation bar |
-| On surface, on surface variant | `#1A1B20`, `#44474F` | Text, and secondary text |
-| Outline, outline variant | `#75777F`, `#C4C6D0` | Borders of buttons and fields, dividers |
-| Inverse surface | `#2F3036` | The download band of the website |
+| Surface | `#FFFFFF` | Screens, sheets and pages |
+| Surface containers, lowest to highest | `#FFFFFF`, `#F7F9FF`, `#F0F4FF`, `#E9EEFC`, `#E2E8F8` | Cards, rows, fields, the navigation bar |
+| On surface, on surface variant | `#171B26`, `#454B5B` | Text, and secondary text |
+| Outline, outline variant | `#737A8C`, `#C9D0E0` | Borders of buttons and fields, dividers |
+| Inverse surface | `#2C3040` | The download band of the website |
 | Stop red | `#E5383B` | The dot of the logo and the destination of a trip, nothing else |
 
 The logo keeps its own colours: road black `#1B1B1B`, white and stop red.
 
-Stop red has a contrast of 4.2 on white: enough for shapes, never for text. Primary reaches 6.1 on white, on surface variant 8.9 on the surface, error 6.2 and outline 4.3, which is enough for borders.
+`#1D6FF4` reaches 4.5:1 as text only on white, so blue text on a tint uses the deep blue. Stop red has 4.2 on white: enough for shapes, never for text. Secondary text reaches 8.7 on white and outline 4.3, which is enough for borders.
 
 ### Weather
 
@@ -49,12 +51,12 @@ The weather shows a flat colour behind it, with white text and dark panels (`rgb
 
 | Weather | Colour |
 | --- | --- |
-| Clear, by day | `#1E5FBF` |
+| Clear, by day | `#1B4EF5` |
 | Cloudy, fog | `#56616E` |
 | Rain, showers, storms | `#364353` |
 | Night | `#18285A` |
 
-White text stays at 4.5 or more on each. Cards rest on Material 3's first level of elevation; there is no glass and no blur.
+White text stays at 4.5 or more on each. There is no glass and no blur.
 
 ## Type
 
@@ -76,6 +78,7 @@ All fonts are from Google Fonts under the SIL Open Font License, so they can be 
 | `icons/play-store-512.png` | Google Play |
 | `icons/splash-light-1024.png`, `icons/splash-dark-1024.png` | Splash screen on a light or dark background |
 | `icons/favicon.ico`, `icons/favicon.svg`, `icons/favicon-*.png`, `icons/apple-touch-icon-180.png`, `icons/icon-*.png`, `icons/maskable-512.png` | Browsers and home screens |
+| `palette.svg` | The colours of the palette with their values, for documents |
 | `social-share.png` | Preview of a shared link, 1200 × 630: the logo and "Plan your trip around Sri Lanka, stop by stop." on the day sky |
 
 Each PNG is drawn from the SVG of the same name. Change the SVG first, then draw the PNG again.
