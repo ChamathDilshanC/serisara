@@ -77,8 +77,8 @@ The reasons are in [ADR 0001](ADR/0001-multi-repo-with-submodules.md).
 | Weather | MET Norway | [ADR 0010](ADR/0010-weather-from-met-norway.md) |
 | Map, navigation | Links to Google Maps and Waze | [ADR 0009](ADR/0009-map-and-navigation-through-links.md) |
 | Limits and cache | Upstash Redis | [ADR 0005](ADR/0005-upstash-for-rate-limiting-and-cache.md) |
-| App | Expo, NativeWind | See [MOBILE.md](MOBILE.md) |
-| Website | Next.js, Tailwind CSS, prerendered | [ADR 0012](ADR/0012-product-website.md) |
+| App | Expo, NativeWind, React Native Paper | See [MOBILE.md](MOBILE.md) and [ADR 0013](ADR/0013-material-3.md) |
+| Website | Next.js, MUI, prerendered | [ADR 0012](ADR/0012-product-website.md), [ADR 0013](ADR/0013-material-3.md) |
 
 ## Backend layers
 

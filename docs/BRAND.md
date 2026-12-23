@@ -1,6 +1,6 @@
 # Brand guide
 
-A short guide to the Serisara logo, colours and type. The maintainer chose the logo on 2026-12-21 and approved the redesign with Montserrat and Inter on 2026-12-22. The files are in [brand/](../brand).
+A short guide to the Serisara logo, colours and type. The maintainer chose the logo on 2026-12-21, and on 2026-12-23 the Material 3 look with Plus Jakarta Sans and Inter. The files are in [brand/](../brand).
 
 ## The logo
 
@@ -23,45 +23,49 @@ The mark is an S drawn as a hill road with two hairpin bends. The red dot is the
 
 ## Colours
 
-The brand uses the colours of the app, so nothing new has to be learnt. The names of the tokens are those in the app's `src/theme/tokens.js`.
+Since 2026-12-23 the app and the website follow Material 3 ([ADR 0013](ADR/0013-material-3.md)). Their colour roles are made from the brand blue and have the same values in both: `scheme` in the app's `src/theme/tokens.js`, and `theme/scheme.ts` of the website, which also exposes them as CSS variables `--md-*`.
 
-| Name | Value | Token | Use |
-| --- | --- | --- | --- |
-| Road black | `#1B1B1B` | `ink-strong` | Logo, titles, dark buttons |
-| Text | `#1F252B` | `ink` | Running text in the app |
-| White | `#FFFFFF` | `surface` | Background, logo on dark |
-| Stop red | `#E5383B` | `accent` | The dot, and one small highlight per view |
-| Action blue | `#1E5FBF` | `action` | Links, selected states, focus rings |
-| Mist | `#E6F0FA` | `mist` | The pale sky at the top of the screens |
-| Soft blue grey | `#F2F6FA` | `surface-soft` | Panels |
-| Line | `#D3DFEA` | `line` | Borders and dividers |
-| Muted | `#56616B` | `muted` | Secondary text |
-| Hill sky | `#A9CBEA` | `sky-day` | Large calm areas, sparingly |
-
-Stop red has a contrast of 4.2 on white and 4.1 on road black. That is enough for shapes and large text, not for body text: never use it for text. White on stop red is for large text only. Action blue reaches 6.1 on white and muted 6.3.
-
-### Skies and glass
-
-The screens lie on a pale sky that fades to white (`#E6F0FA` → `#F4F8FC` → white; the welcome, sign-in and intro have a little more sky, from `#CFE3F7`). The weather has its own sky, from top to bottom:
-
-| Weather | Colours | Use |
+| Role | Value | Use |
 | --- | --- | --- |
-| Clear | `#1257B4` → `#2B73CF` → `#4E8FDB` | Day, sunny or partly cloudy |
-| Cloudy | `#44505F` → `#5F6C7A` → `#76828E` | Overcast and fog |
-| Rain | `#1F2935` → `#364353` → `#4E5A68` | Rain, showers, storms |
-| Night | `#0A1330` → `#18285A` → `#2E3F7A` | After sunset; also the download band of the website |
+| Primary | `#1E5FBF` | The brand blue: filled buttons, links, selected states, focus rings |
+| Primary container, on primary container | `#D8E2FF`, `#004494` | Avatars, icon circles, tonal highlights |
+| Secondary container, on secondary container | `#DBE2F9`, `#3F4759` | Selected chips and the indicator of the navigation bar |
+| Tertiary, tertiary container | `#146C3B`, `#A1F5B7` | Success and ratings |
+| Error, error container | `#BA1A1A`, `#FFDAD6` | Errors and deleting |
+| Surface | `#F9F9FF` | The background of the screens and pages |
+| Surface containers, lowest to highest | `#FFFFFF`, `#F3F3FA`, `#EEEDF4`, `#E8E7EF`, `#E2E2E9` | Cards, panels, fields, sheets, the navigation bar |
+| On surface, on surface variant | `#1A1B20`, `#44474F` | Text, and secondary text |
+| Outline, outline variant | `#75777F`, `#C4C6D0` | Borders of buttons and fields, dividers |
+| Inverse surface | `#2F3036` | The download band of the website |
+| Stop red | `#E5383B` | The dot of the logo and the destination of a trip, nothing else |
 
-Panels on the light sky are frosted white glass (white at 72 % with a white edge); on the weather skies they are dark glass (`rgba(9, 24, 48, 0.26)` with a white edge at 22 %). On Android, where blur costs too much, the glass is the same colour without blur. White text stays at 4.5 or more on the middle colour of each sky. The one shadow is soft and blue: `0 12px 30px rgba(28, 58, 92, 0.12)`.
+The logo keeps its own colours: road black `#1B1B1B`, white and stop red.
+
+Stop red has a contrast of 4.2 on white: enough for shapes, never for text. Primary reaches 6.1 on white, on surface variant 8.9 on the surface, error 6.2 and outline 4.3, which is enough for borders.
+
+### Weather
+
+The weather shows a flat colour behind it, with white text and dark panels (`rgba(9, 24, 48, 0.26)` with a white edge at 22 %):
+
+| Weather | Colour |
+| --- | --- |
+| Clear, by day | `#1E5FBF` |
+| Cloudy, fog | `#56616E` |
+| Rain, showers, storms | `#364353` |
+| Night | `#18285A` |
+
+White text stays at 4.5 or more on each. Cards rest on Material 3's first level of elevation; there is no glass and no blur.
 
 ## Type
 
 | Font | Weights | Use |
 | --- | --- | --- |
-| Montserrat | 600, 700 | Titles, headings and the name in the logo |
+| Plus Jakarta Sans | 600, 700 | Titles and headings |
 | Inter | 400, 500, 600 (700 on the web) | Everything else |
 | Noto Sans Sinhala, Noto Sans Tamil | 400 to 700 | Sinhala and Tamil. They replace both fonts above in those languages, in the app and on the website |
+| Montserrat | 700 | Only in the outlines of the logo's name, never as running text |
 
-All four fonts are from Google Fonts under the SIL Open Font License, so they can be bundled with the app and served by the website. Only the weights above are included.
+All fonts are from Google Fonts under the SIL Open Font License, so they can be bundled with the app and served by the website. Only the weights above are included.
 
 ## Icons and images
 
