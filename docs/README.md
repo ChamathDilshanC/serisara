@@ -42,6 +42,7 @@ System-level documentation for product, architecture and engineering decisions. 
 | [0013](ADR/0013-material-3.md) | Material 3 with MUI on the website and React Native Paper in the app | Accepted, colours replaced by 0014 |
 | [0014](ADR/0014-brand-palette.md) | The brand palette on white | Accepted |
 | [0015](ADR/0015-place-photos-from-wikimedia-commons.md) | Photos of places from Wikimedia Commons, stored by us | Accepted |
+| [0016](ADR/0016-public-main-repository.md) | The main repository is public, the app repositories stay private | Accepted |
 
 Decisions that only affect the service are recorded in the backend repository under `docs/ADR/`.
 
