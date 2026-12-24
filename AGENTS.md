@@ -1,4 +1,4 @@
-# AGENTS.md: Serisara engineering governance
+# AGENTS.md: Serisara - සැරිසරා engineering governance
 
 Canonical operating manual for every person and coding agent working on Serisara. It persists the project's governance policy (version 3.2) in project-specific form. [CLAUDE.md](CLAUDE.md) imports this file. The backend, the mobile app and the website add their own rules in `apps/backend/AGENTS.md`, `apps/mobile/AGENTS.md` and `apps/web/AGENTS.md`; they never weaken the rules here.
 

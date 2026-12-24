@@ -1,4 +1,4 @@
-# Contributing to Serisara
+# Contributing to Serisara - සැරිසරා
 
 ChamathDilshanC is the sole listed maintainer. The full policy is in [AGENTS.md](AGENTS.md); Claude Code users also load [CLAUDE.md](CLAUDE.md). This page is the short working guide.
 

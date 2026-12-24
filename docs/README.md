@@ -1,4 +1,4 @@
-# Serisara documentation
+# Serisara - සැරිසරා documentation
 
 System-level documentation for product, architecture and engineering decisions. Service details live with each service, in `serisara-backend`, `serisara-mobile` and `serisara-web`.
 

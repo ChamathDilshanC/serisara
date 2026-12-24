@@ -1,4 +1,4 @@
-# Serisara
+# Serisara - සැරිසරා
 
 Sri Lankan travel guide and multi-stop route planner with estimated arrival times, hidden places and offline guides.
 
