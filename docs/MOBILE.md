@@ -9,6 +9,13 @@
 | Commands and thresholds | `docs/QUALITY_GATES.md` in the app repository |
 | First test on a phone | `docs/PHONE_TEST_PLAN.md` in the app repository, `docs/PHONE_TESTING.md` in the backend repository |
 | Review of the Sinhala and Tamil texts | `i18n-review/` in both repositories |
+| Every screen in a phone, with its name and what it does | [SCREENS.md](../SCREENS.md) here, and `SCREENS.md` with `docs/screens/` in the app repository |
+
+## Gallery of the screens
+
+**Implemented.** The app repository makes a picture of each screen with `npm run screens` and keeps them in `docs/screens/`; how is in its design system. The pictures are not copied here: [SCREENS.md](../SCREENS.md) shows them from the app repository at the commit that `apps/mobile` pins, so the gallery always matches the pinned app. Both repositories are private, so the pictures show only to people who may read the app repository.
+
+When a bump brings a new gallery, write the list again for the new commit (see [CONTRIBUTING.md](../CONTRIBUTING.md#move-a-submodule-pointer)).
 
 ## Contract with the backend
 

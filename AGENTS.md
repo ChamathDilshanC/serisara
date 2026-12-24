@@ -18,6 +18,7 @@ Directory ownership in this repository:
 | Path | Content |
 | --- | --- |
 | `docs/` | System-level documentation; index in [docs/README.md](docs/README.md) |
+| `SCREENS.md` | Gallery of the app's screens, written by the app's script. The pictures stay in `serisara-mobile` |
 | `brand/` | Logo, icons and share image. Rules in [docs/BRAND.md](docs/BRAND.md) |
 | `docs/ADR/` | Architecture decision records, append-only |
 | `docs/source/` | Original design inputs, byte for byte. Never edit them |
