@@ -28,6 +28,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Not
 
 ### Added
 
+- This repository is public since 2026-12-24. The backend, the app and the website stay private, because a font that may not be published is in their history ([ADR 0016](docs/ADR/0016-public-main-repository.md)).
+- Release 0.1.0 of the backend, the app and the website. A new workflow of the app builds an APK in mock mode on Expo's servers for each release and attaches it there and to a release `app-vX.Y.Z` here, where anyone can download it; it waits for two secrets. Pinned: backend `74ba5a7`, app `1b6dfb4`, website `4483a14`.
 - [SCREENS.md](SCREENS.md): every screen of the app in a tilted phone, with its name and what it does, 28 pictures in seven groups. The pictures stay in the app repository and are shown from the pinned commit. Pinned: app `2db84e1`.
 - The [Brand Book](docs/BRAND_BOOK.md), requested by the maintainer on 2026-12-23, with a picture of the palette in `brand/palette.svg`.
 - Photos of the curated places from Wikimedia Commons, stored by us and shown with their author and licence ([ADR 0015](docs/ADR/0015-place-photos-from-wikimedia-commons.md)). The import ran on the hosted database on 2026-12-23 with the maintainer's authorization: 84 photos for 28 of 32 places. Pinned: backend `0d75d82`.

@@ -6,6 +6,10 @@ This is the main repository. It pins a tested commit of each service as a Git su
 
 **[See every screen of the app →](SCREENS.md)** 28 screens in a phone, each with its name and what it does.
 
+**[Download the Android app →](https://github.com/ChamathDilshanC/serisara/releases/latest/download/serisara.apk)** A test build with sample data from the newest [release](https://github.com/ChamathDilshanC/serisara/releases). The first one appears once Expo has built release 0.1.0.
+
+This repository is public. The backend, the app and the website are in private repositories ([ADR 0016](docs/ADR/0016-public-main-repository.md)), so their links and the pictures of the screens open only for people with access.
+
 | Repository | Path | What it is | Status |
 | --- | --- | --- | --- |
 | `serisara` | `.` | System docs, decisions, shared scripts | Active |

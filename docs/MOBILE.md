@@ -10,12 +10,17 @@
 | First test on a phone | `docs/PHONE_TEST_PLAN.md` in the app repository, `docs/PHONE_TESTING.md` in the backend repository |
 | Review of the Sinhala and Tamil texts | `i18n-review/` in both repositories |
 | Every screen in a phone, with its name and what it does | [SCREENS.md](../SCREENS.md) here, and `SCREENS.md` with `docs/screens/` in the app repository |
+| Versions and the APK of each release | `docs/RELEASING.md` in the app repository, and the [releases](https://github.com/ChamathDilshanC/serisara/releases) here |
 
 ## Gallery of the screens
 
-**Implemented.** The app repository makes a picture of each screen with `npm run screens` and keeps them in `docs/screens/`; how is in its design system. The pictures are not copied here: [SCREENS.md](../SCREENS.md) shows them from the app repository at the commit that `apps/mobile` pins, so the gallery always matches the pinned app. Both repositories are private, so the pictures show only to people who may read the app repository.
+**Implemented.** The app repository makes a picture of each screen with `npm run screens` and keeps them in `docs/screens/`; how is in its design system. The pictures are not copied here: [SCREENS.md](../SCREENS.md) shows them from the app repository at the commit that `apps/mobile` pins, so the gallery always matches the pinned app. This repository is public and the app repository private ([ADR 0016](ADR/0016-public-main-repository.md)), so the pictures show only to people who may read the app repository. Everyone else sees the names and descriptions.
 
 When a bump brings a new gallery, write the list again for the new commit (see [CONTRIBUTING.md](../CONTRIBUTING.md#move-a-submodule-pointer)).
+
+## The APK of each release
+
+**Implemented, not run yet.** Publishing a release `vX.Y.Z` in the app repository builds the APK of its `preview` profile (mock mode) on Expo's servers. The app's workflow attaches `serisara.apk` to that release and to a release `app-vX.Y.Z` here, because only this repository is public. The newest is always at [releases/latest/download/serisara.apk](https://github.com/ChamathDilshanC/serisara/releases/latest/download/serisara.apk). The workflow needs an Expo project and the secrets `EXPO_TOKEN` and `PUBLIC_RELEASE_TOKEN` in the app repository; until they exist, it skips the build with a warning.
 
 ## Contract with the backend
 

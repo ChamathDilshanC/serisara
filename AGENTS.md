@@ -8,10 +8,12 @@ Serisara is a Sri Lankan travel guide and multi-stop route planner: estimated ar
 
 | Repository | Path here | Holds | Status |
 | --- | --- | --- | --- |
-| `serisara` (main) | `.` | System docs, ADRs, shared scripts, submodule pointers | Active |
-| `serisara-backend` | `apps/backend` (Git submodule) | FastAPI service, Supabase migrations and seed | Active |
-| `serisara-mobile` | `apps/mobile` (Git submodule) | Expo app | Active |
-| `serisara-web` | `apps/web` (Git submodule) | Next.js product website | Active |
+| `serisara` (main) | `.` | System docs, ADRs, shared scripts, submodule pointers | Active, public |
+| `serisara-backend` | `apps/backend` (Git submodule) | FastAPI service, Supabase migrations and seed | Active, private |
+| `serisara-mobile` | `apps/mobile` (Git submodule) | Expo app | Active, private |
+| `serisara-web` | `apps/web` (Git submodule) | Next.js product website | Active, private |
+
+Only the main repository is public: the app repositories contain a font that may not be published ([ADR 0016](docs/ADR/0016-public-main-repository.md)). Never make one of them public.
 
 Directory ownership in this repository:
 
