@@ -4,6 +4,8 @@ Sri Lankan travel guide and multi-stop route planner with estimated arrival time
 
 This is the main repository. It pins a tested commit of each service as a Git submodule and holds the system-level documentation.
 
+**[See every screen of the app →](SCREENS.md)** 28 screens in a phone, each with its name and what it does.
+
 | Repository | Path | What it is | Status |
 | --- | --- | --- | --- |
 | `serisara` | `.` | System docs, decisions, shared scripts | Active |
@@ -47,6 +49,7 @@ Start with the [documentation index](docs/README.md).
 - [Brand Book](docs/BRAND_BOOK.md): logo, colour, type, photography, motion and voice
 - [Roadmap](docs/ROADMAP.md)
 - [Mobile app](docs/MOBILE.md)
+- [Screens of the app](SCREENS.md)
 - [Changelog](CHANGELOG.md)
 
 ## Contributing

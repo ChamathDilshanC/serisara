@@ -45,6 +45,14 @@ bash scripts/bump.sh <backend|mobile|web> <topic>
 
 It creates `chore/bump-<name>-<topic>`, commits the newest merged commit and prints what changed. It pushes nothing; continue with step 7.
 
+If the bump changes the app's `SCREENS.md` or `docs/screens/`, write [SCREENS.md](SCREENS.md) here again, so that it shows the pictures of the pinned commit:
+
+```bash
+sha=$(git -C apps/mobile rev-parse HEAD)
+node --experimental-strip-types apps/mobile/scripts/screens/build.ts --markdown SCREENS.md \
+  --image-base "https://github.com/ChamathDilshanC/serisara-mobile/raw/$sha/docs/screens"
+```
+
 ## Contract check in CI
 
 The [Contract workflow](.github/workflows/contract.yml) checks out the pinned submodules, confirms that their commits are merged, exports and validates the backend's OpenAPI document, and fails if the mobile app's generated types or the website's copy of the legal texts do not match the backend. The submodules are private, so the workflow needs a secret:
